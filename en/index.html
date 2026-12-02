@@ -1,67 +1,71 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SISTEMA BAR · Free VAR for five-a-side &amp; Sunday league | Review the play on your phone</title>
+<title>BAR System · Free VAR for five-a-side &amp; Sunday league | Review the play on your phone</title>
 <script>
-/* Idioma: si no elegiste uno, te mandamos al que usa tu celu (no a los buscadores). */
+/* Idioma y país: si no elegiste uno, te mandamos al que usa tu celu (no a los buscadores). */
 (function () {
   var here = 'en', root = '../';
   if (/bot|crawl|spider|slurp|google|bing|yandex|duckduck|facebook|whatsapp|twitter|telegram|lighthouse/i.test(navigator.userAgent)) return;
   var want = null;
   try { want = localStorage.getItem('bar-lang'); } catch (e) {}
-  if (!want) {
+  if (want !== 'es' && want !== 'en' && want !== 'us') {
+    want = null;
     var langs = navigator.languages || [navigator.language || 'es'];
     for (var i = 0; i < langs.length && !want; i++) {
       var l = String(langs[i]).toLowerCase();
       if (/^(es|pt|it|gl|ca)/.test(l)) want = 'es';
+      else if (/^en-(us|ca|ph)/.test(l)) want = 'us';
       else if (/^en/.test(l)) want = 'en';
     }
-    want = want || 'en';
+    if (!want) { try { want = /^America\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? 'us' : 'en'; } catch (e) { want = 'en'; } }
   }
-  if (want !== here) location.replace((want === 'en' ? root + 'en/' : root) + location.search + location.hash);
+  if (want !== here) location.replace(root + (want === 'es' ? '' : want + '/') + location.search + location.hash);
 })();
 </script>
-<meta name="description" content="SISTEMA BAR is free, homemade VAR for five-a-side, 7-a-side and 11-a-side football with your mates. Film on your phone, the ref reviews the play in slow motion from a tablet, with live chat and voice. No sign-up, no fees.">
-<meta name="keywords" content="free VAR app, VAR for five-a-side, homemade VAR, football video review app, Sunday league referee app, instant replay football phone, amateur football VAR, sistema BAR">
+<meta name="description" content="The BAR System is free, homemade VAR for five-a-side, 7-a-side and 11-a-side football with your mates. Film on your phone, the ref reviews the play in slow motion from a tablet, with live chat and voice. No sign-up, no fees.">
+<meta name="keywords" content="free VAR app, VAR for five-a-side, homemade VAR, football video review app, Sunday league referee app, instant replay football phone, amateur football VAR, BAR system, BAR System app">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sistemabar.com.ar/en/">
 <link rel="alternate" hreflang="es" href="https://sistemabar.com.ar/">
-<link rel="alternate" hreflang="en" href="https://sistemabar.com.ar/en/">
-<link rel="alternate" hreflang="x-default" href="https://sistemabar.com.ar/en/">
+<link rel="alternate" hreflang="en-GB" href="https://sistemabar.com.ar/en/">
+<link rel="alternate" hreflang="en-US" href="https://sistemabar.com.ar/us/">
+<link rel="alternate" hreflang="en" href="https://sistemabar.com.ar/us/">
+<link rel="alternate" hreflang="x-default" href="https://sistemabar.com.ar/us/">
 <meta name="theme-color" content="#1b1f1c">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
-<meta property="og:site_name" content="SISTEMA BAR">
-<meta property="og:title" content="SISTEMA BAR · Free VAR for football with your mates">
-<meta property="og:description" content="Been challenged to a match? Go all in and bring SISTEMA BAR, for free: film on your phone and let the replay settle it.">
+<meta property="og:site_name" content="BAR System">
+<meta property="og:title" content="BAR System · Free VAR for football with your mates">
+<meta property="og:description" content="Been challenged to a match? Go all in and bring the BAR System, for free: film on your phone and let the replay settle it.">
 <meta property="og:url" content="https://sistemabar.com.ar/en/">
 <meta property="og:image" content="https://sistemabar.com.ar/og-en.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SISTEMA BAR · Free VAR for football with your mates">
-<meta name="twitter:description" content="Been challenged to a match? Go all in and bring SISTEMA BAR, for free: film on your phone and let the replay settle it.">
+<meta name="twitter:title" content="BAR System · Free VAR for football with your mates">
+<meta name="twitter:description" content="Been challenged to a match? Go all in and bring the BAR System, for free: film on your phone and let the replay settle it.">
 <meta name="twitter:image" content="https://sistemabar.com.ar/og-en.jpg">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="../icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="SISTEMA BAR">
+<meta name="apple-mobile-web-app-title" content="BAR System">
 <link rel="preload" href="../fonts/rubik-dirt.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SISTEMA BAR","alternateName":"Banter And Replays","applicationCategory":"SportsApplication","operatingSystem":"Android, iOS, Windows, macOS","inLanguage":"en","url":"https://sistemabar.com.ar/en/","description":"Free homemade VAR for football with friends and amateur leagues. Film on your phone and review plays in slow motion, with live chat and voice.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BAR System","alternateName":"Banter And Replays","applicationCategory":"SportsApplication","operatingSystem":"Android, iOS, Windows, macOS","inLanguage":"en-GB","url":"https://sistemabar.com.ar/en/","description":"Free homemade VAR for football with friends and amateur leagues. Film on your phone and review plays in slow motion, with live chat and voice.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Is SISTEMA BAR free?","acceptedAnswer":{"@type":"Answer","text":"Yes. 100% free, no subscription: it's supported by ads. All you need is phones with internet."}},
+{"@type":"Question","name":"Is the BAR System free?","acceptedAnswer":{"@type":"Answer","text":"Yes. 100% free, no subscription: it's supported by ads. All you need is phones with internet."}},
 {"@type":"Question","name":"What do I need for homemade VAR?","acceptedAnswer":{"@type":"Answer","text":"One phone (or tablet) for the ref and one phone per team to film from the touchline."}},
 {"@type":"Question","name":"How many times can you call the BAR?","acceptedAnswer":{"@type":"Answer","text":"Like tennis challenges: each team gets 3 per match. Get it wrong and you lose one. Get it right and you keep it."}},
 {"@type":"Question","name":"Do I have to install an app?","acceptedAnswer":{"@type":"Answer","text":"No: it runs in the browser. If you like, add it to your home screen in one tap."}}]}
 </script>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 </head>
-<body data-root="../">
+<body data-root="../" data-dict="en">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <filter id="chalk"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter>
@@ -69,7 +73,7 @@
       <path id="ring" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0" fill="none"/>
       <circle cx="100" cy="100" r="96" fill="#1b1f1c" stroke="#efe8d8" stroke-width="5"/>
       <circle cx="100" cy="100" r="85" fill="none" stroke="#efe8d8" stroke-width="1.6" stroke-dasharray="3 5"/>
-      <text font-family="Rubik Dirt, Impact, sans-serif" font-size="15" letter-spacing="3.9" fill="#f5b82e"><textPath href="#ring">★ SISTEMA BAR ★ EST. 2026 ★ VAR ★</textPath></text>
+      <text font-family="Rubik Dirt, Impact, sans-serif" font-size="15" letter-spacing="3.9" fill="#f5b82e"><textPath href="#ring" textLength="440" lengthAdjust="spacing">★ BAR SYSTEM ★ EST. 2026 ★ VAR ★ </textPath></text>
       <g filter="url(#chalk)" transform="translate(100 82) scale(0.78) translate(-100 -84)">
         <path d="M74 66 h46 v52 a8 8 0 0 1 -8 8 h-30 a8 8 0 0 1 -8 -8 z" fill="#f5b82e" stroke="#efe8d8" stroke-width="4"/>
         <path d="M120 76 h9 a9 9 0 0 1 9 9 v14 a9 9 0 0 1 -9 9 h-9" fill="none" stroke="#efe8d8" stroke-width="5"/>
@@ -84,9 +88,9 @@
 </svg>
 
 <header class="top">
-  <a class="brand" href="../en/" aria-label="SISTEMA BAR">
+  <a class="brand" href="../en/" aria-label="BAR System">
     <svg class="brand-logo"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="wordmark">SISTEMA BAR</span><span class="tag">Banter And Replays</span></span>
+    <span class="brand-txt"><span class="wordmark">BAR System</span><span class="tag">Banter And Replays</span></span>
   </a>
   <div class="top-right">
     <a id="lang-switch" class="lang" href="../" title="Cambiar a español" hreflang="es">ES</a>
@@ -100,13 +104,13 @@
     <div class="hero">
       <div class="hero-copy">
         <div class="kicker">Grassroots VAR · 100% free</div>
-        <h1><span class="h1a">Been challenged to a match?</span> <span class="hl">Go all in</span> <span class="h1c">and bring SISTEMA BAR — for free.</span></h1>
+        <h1><span class="h1a">Been challenged to a match?</span> <span class="hl">Go all in</span> <span class="h1c">and bring the BAR System — for free.</span></h1>
         <p class="lead">No more twenty-minute rows, no more “it was definitely in”, no more someone storming off. Film on your phone, the ref checks the play in slow motion from both ends, and the truth comes out on the pitch.</p>
         <div class="big-buttons">
           <button class="btn primary xl" data-go="s-create">🧑‍⚖️ Start a match<small>I&#x27;m the ref</small></button>
           <button class="btn xl" data-go="s-join">📲 Join a match<small>I&#x27;m a team&#x27;s camera operator</small></button>
         </div>
-        <button class="btn ghost install" id="btn-install" hidden>⬇️ Install SISTEMA BAR on this phone</button>
+        <button class="btn ghost install" id="btn-install" hidden>⬇️ Install the BAR System on this phone</button>
         <p class="hand-note">↑ works with the phones you&#x27;ve already got</p>
       </div>
       <div class="hero-art" aria-hidden="true">
@@ -186,7 +190,8 @@
     <footer class="foot">
       <svg class="foot-logo"><use href="#logo"/></svg>
       <p>Made for Tuesday five-a-side, Sunday league and every kickabout in between.</p>
-      <p><a href="../privacidad.html#english">Privacy</a> · <a href="../" hreflang="es">Cambiar a español</a></p>
+      <p><a href="../privacidad.html#english">Privacy</a></p>
+      <p class="lang-links"><a href="../" hreflang="es" data-set-lang="es">Español</a> · <a href="../en/" hreflang="en-GB" data-set-lang="en">English (UK)</a> · <a href="../us/" hreflang="en-US" data-set-lang="us">English (US)</a></p>
     </footer>
   </section>
 

@@ -23,9 +23,9 @@ const FRAME_MS = 1000 / 30;
 const STALE_MS = 15000;
 
 /* -------------------------------- Idioma ------------------------------- */
-const LANG = (document.documentElement.lang || 'es').slice(0, 2);
+const LANG = document.body.dataset.dict || 'es';          // 'es' | 'en' (UK) | 'us' (EE.UU.)
 const DICT = (window.I18N && (window.I18N[LANG] || window.I18N.es)) || {};
-const LOCALE = LANG === 'en' ? 'en-GB' : 'es-AR';
+const LOCALE = { es: 'es-AR', en: 'en-GB', us: 'en-US' }[LANG] || 'es-AR';
 function t(key, p) {
   let s = DICT[key];
   if (s == null) s = window.I18N?.es?.[key] ?? key;
@@ -423,7 +423,7 @@ function enterPanel() {
   $('#share-qr').src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=0&data=${encodeURIComponent(link)}`;
   $('#btn-copy').onclick = async () => { try { await navigator.clipboard.writeText(link); toast(t('t.copied')); } catch { prompt(t('t.copyPrompt'), link); } };
   $('#btn-share').onclick = () => {
-    if (navigator.share) navigator.share({ title: 'SISTEMA BAR', text: t('panel.shareText', { code: S.code }), url: link }).catch(() => {});
+    if (navigator.share) navigator.share({ title: t('brand.name'), text: t('panel.shareText', { code: S.code }), url: link }).catch(() => {});
     else $('#btn-copy').click();
   };
   $('#btn-sanc-0').textContent = '🟥 ' + t('rv.sanc', { team: teamName(0) });
@@ -931,11 +931,22 @@ ptt.addEventListener('contextmenu', e => e.preventDefault());
 $('#mic-open').onchange = e => setMic(e.target.checked);
 
 /* ------------------------- Cambio de idioma ---------------------------- */
-$('#lang-switch')?.addEventListener('click', e => {
-  if (S.role && !confirm(LANG === 'en' ? 'Leave the match to switch language?' : '¿Salir del partido para cambiar de idioma?')) { e.preventDefault(); return; }
-  try { localStorage.setItem('bar-lang', LANG === 'en' ? 'es' : 'en'); } catch {}
-  e.currentTarget.href = e.currentTarget.getAttribute('href').split('?')[0] + location.search;
-});
+// Inglés de EE.UU. o británico, según el celu (para el botón EN de la versión en español).
+function englishFlavor() {
+  const langs = (navigator.languages || [navigator.language || '']).map(x => String(x).toLowerCase());
+  if (langs.some(l => /^en-(us|ca|ph)/.test(l))) return 'us';
+  if (langs.some(l => /^en/.test(l))) return 'en';
+  try { return /^America\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? 'us' : 'en'; } catch { return 'en'; }
+}
+function goLang(target, e) {
+  e.preventDefault();
+  if (S.role && !confirm(LANG === 'es' ? '¿Salir del partido para cambiar de idioma?' : 'Leave the game to switch language?')) return;
+  try { localStorage.setItem('bar-lang', target); } catch {}
+  const root = document.body.dataset.root;
+  location.href = root + (target === 'es' ? '' : target + '/') + location.search;
+}
+$('#lang-switch')?.addEventListener('click', e => goLang(LANG === 'es' ? englishFlavor() : 'es', e));
+document.querySelectorAll('[data-set-lang]').forEach(a => a.addEventListener('click', e => goLang(a.dataset.setLang, e)));
 
 /* --------------------------- Instalar (PWA) ---------------------------- */
 let installEvt = null;

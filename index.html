@@ -5,22 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SISTEMA BAR · El VAR gratis para fútbol entre amigos | Revisá jugadas con tu celular</title>
 <script>
-/* Idioma: si no elegiste uno, te mandamos al que usa tu celu (no a los buscadores). */
+/* Idioma y país: si no elegiste uno, te mandamos al que usa tu celu (no a los buscadores). */
 (function () {
   var here = 'es', root = './';
   if (/bot|crawl|spider|slurp|google|bing|yandex|duckduck|facebook|whatsapp|twitter|telegram|lighthouse/i.test(navigator.userAgent)) return;
   var want = null;
   try { want = localStorage.getItem('bar-lang'); } catch (e) {}
-  if (!want) {
+  if (want !== 'es' && want !== 'en' && want !== 'us') {
+    want = null;
     var langs = navigator.languages || [navigator.language || 'es'];
     for (var i = 0; i < langs.length && !want; i++) {
       var l = String(langs[i]).toLowerCase();
       if (/^(es|pt|it|gl|ca)/.test(l)) want = 'es';
+      else if (/^en-(us|ca|ph)/.test(l)) want = 'us';
       else if (/^en/.test(l)) want = 'en';
     }
-    want = want || 'en';
+    if (!want) { try { want = /^America\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? 'us' : 'en'; } catch (e) { want = 'en'; } }
   }
-  if (want !== here) location.replace((want === 'en' ? root + 'en/' : root) + location.search + location.hash);
+  if (want !== here) location.replace(root + (want === 'es' ? '' : want + '/') + location.search + location.hash);
 })();
 </script>
 <meta name="description" content="SISTEMA BAR es el VAR casero y gratis para fútbol 5, 7 y 11. Filmá con el celular, el árbitro revisa la jugada en cámara lenta desde su tablet, con chat y audio en vivo. Sin registrarte y sin pagar.">
@@ -28,8 +30,10 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sistemabar.com.ar/">
 <link rel="alternate" hreflang="es" href="https://sistemabar.com.ar/">
-<link rel="alternate" hreflang="en" href="https://sistemabar.com.ar/en/">
-<link rel="alternate" hreflang="x-default" href="https://sistemabar.com.ar/en/">
+<link rel="alternate" hreflang="en-GB" href="https://sistemabar.com.ar/en/">
+<link rel="alternate" hreflang="en-US" href="https://sistemabar.com.ar/us/">
+<link rel="alternate" hreflang="en" href="https://sistemabar.com.ar/us/">
+<link rel="alternate" hreflang="x-default" href="https://sistemabar.com.ar/us/">
 <meta name="theme-color" content="#1b1f1c">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
@@ -61,7 +65,7 @@
 </script>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 </head>
-<body data-root="./">
+<body data-root="./" data-dict="es">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <filter id="chalk"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter>
@@ -69,7 +73,7 @@
       <path id="ring" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0" fill="none"/>
       <circle cx="100" cy="100" r="96" fill="#1b1f1c" stroke="#efe8d8" stroke-width="5"/>
       <circle cx="100" cy="100" r="85" fill="none" stroke="#efe8d8" stroke-width="1.6" stroke-dasharray="3 5"/>
-      <text font-family="Rubik Dirt, Impact, sans-serif" font-size="15" letter-spacing="3.9" fill="#f5b82e"><textPath href="#ring">★ SISTEMA BAR ★ EST. 2026 ★ VAR ★</textPath></text>
+      <text font-family="Rubik Dirt, Impact, sans-serif" font-size="15" letter-spacing="3.9" fill="#f5b82e"><textPath href="#ring" textLength="440" lengthAdjust="spacing">★ SISTEMA BAR ★ EST. 2026 ★ VAR ★ </textPath></text>
       <g filter="url(#chalk)" transform="translate(100 82) scale(0.78) translate(-100 -84)">
         <path d="M74 66 h46 v52 a8 8 0 0 1 -8 8 h-30 a8 8 0 0 1 -8 -8 z" fill="#f5b82e" stroke="#efe8d8" stroke-width="4"/>
         <path d="M120 76 h9 a9 9 0 0 1 9 9 v14 a9 9 0 0 1 -9 9 h-9" fill="none" stroke="#efe8d8" stroke-width="5"/>
@@ -186,7 +190,8 @@
     <footer class="foot">
       <svg class="foot-logo"><use href="#logo"/></svg>
       <p>Hecho para el fútbol de los jueves, los viernes y cuando se arme.</p>
-      <p><a href="./privacidad.html">Privacidad</a> · <a href="en/" hreflang="en">Switch to English</a></p>
+      <p><a href="./privacidad.html">Privacidad</a></p>
+      <p class="lang-links"><a href="./" hreflang="es" data-set-lang="es">Español</a> · <a href="./en/" hreflang="en-GB" data-set-lang="en">English (UK)</a> · <a href="./us/" hreflang="en-US" data-set-lang="us">English (US)</a></p>
     </footer>
   </section>
 

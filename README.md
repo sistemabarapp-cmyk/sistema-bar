@@ -1,6 +1,6 @@
-# SISTEMA BAR 🍺
+# SISTEMA BAR 🍺 · BAR System
 
-**Básicamente Amigos Reclamando** · *Banter And Replays*
+**Básicamente Amigos Reclamando** (español) · **Banter And Replays** (inglés)
 
 **¿Te desafiaron a un partido de fútbol? Hacela completa y poné de manera gratuita el SISTEMA BAR.**
 
@@ -27,11 +27,18 @@ El VAR casero y gratis para fútbol 5, 7 y 11 entre amigos, torneos internos y d
 ### En la revisión
 Ángulos sincronizados, cámara lenta (0.1× a 1×), cuadro por cuadro, ±1 segundo, línea de tiempo y pantalla grande al tocar un ángulo.
 
-## Idiomas 🇦🇷 🇬🇧
-- Español en `/` e inglés en `/en/`. Cada página tiene sus propios títulos, descripción y datos para Google (con `hreflang`).
-- La primera vez, la página detecta el idioma del celular y te lleva al que corresponde (español, portugués, italiano o catalán → español; inglés y el resto → inglés). El botón **ES / EN** del encabezado lo cambia y lo recuerda.
-- Dentro de un partido cada celular ve todo en su idioma: entre celulares viajan claves, no textos.
-- **Para editar textos:** cambiá `i18n.js` (o la estructura en `src/template.html`) y corré `python3 build.py`, que genera `index.html` y `en/index.html`.
+## Idiomas y países 🇦🇷 🇬🇧 🇺🇸
+| Página | Marca | Idioma |
+|---|---|---|
+| `/` | SISTEMA BAR | Español |
+| `/en/` | BAR System | Inglés británico (football, gaffer, £0) |
+| `/us/` | BAR System | Inglés de EE.UU. (soccer, coach, game, $0) |
+
+- La primera vez, la página detecta el idioma y el país del celular y te lleva a la versión que corresponde. Español, portugués, italiano o catalán van a `/`; inglés de EE.UU. o Canadá a `/us/`; el resto del inglés a `/en/`. Si el idioma no se reconoce, la zona horaria decide (América → `/us/`, resto → `/en/`). Los buscadores no son redirigidos.
+- El botón **EN / ES** del encabezado cambia el idioma y lo recuerda. Al pie hay links a las tres versiones.
+- Cada versión tiene sus propios títulos, descripción, imagen para redes y `hreflang` para Google.
+- Dentro de un partido, cada celular ve todo en su idioma: entre celulares viajan claves, no textos.
+- **Para editar textos:** cambiá `i18n.js` (o la estructura en `src/template.html`) y corré `python3 build.py`, que genera `index.html`, `en/index.html` y `us/index.html`.
 - **Para sumar un idioma:** agregá un bloque en `i18n.js` y una entrada en `PAGES` de `build.py`.
 
 ## Diseño

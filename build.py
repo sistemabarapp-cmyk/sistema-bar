@@ -8,14 +8,15 @@ raw = (ROOT / 'i18n.js').read_text(encoding='utf-8')
 I18N = json.loads(raw[raw.index('{'):raw.rstrip().rstrip(';').rindex('}') + 1])
 
 PAGES = {
-    'es': dict(out='index.html', root='./', url='https://sistemabar.com.ar/', og="og.jpg", privAnchor='', langPath='', otherHref='en/', otherLang='en'),
-    'en': dict(out='en/index.html', root='../', url='https://sistemabar.com.ar/en/', og="og-en.jpg", privAnchor='#english', langPath='en/', otherHref='../', otherLang='es'),
+    'es': dict(htmlLang='es', out='index.html', root='./', url='https://sistemabar.com.ar/', og="og.jpg", privAnchor='', langPath='', otherHref='en/', otherLang='en'),
+    'en': dict(htmlLang='en-GB', out='en/index.html', root='../', url='https://sistemabar.com.ar/en/', og="og-en.jpg", privAnchor='#english', langPath='en/', otherHref='../', otherLang='es'),
+    'us': dict(htmlLang='en-US', out='us/index.html', root='../', url='https://sistemabar.com.ar/us/', og="og-us.jpg", privAnchor='#english', langPath='us/', otherHref='../', otherLang='es'),
 }
 for lang, cfg in PAGES.items():
     d = I18N[lang]
     def sub(m):
         key = m.group(1)
-        if key == 'lang': return lang
+        if key == 'dict': return lang
         if key in cfg: return cfg[key]
         if key == 'ticker':
             items = ''.join(f'<span>{html.escape(x)}</span>' for x in d['ticker'])
