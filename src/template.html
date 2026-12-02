@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{meta.title}}</title>
+<script>
+/* Idioma: si no elegiste uno, te mandamos al que usa tu celu (no a los buscadores). */
+(function () {
+  var here = '{{lang}}', root = '{{root}}';
+  if (/bot|crawl|spider|slurp|google|bing|yandex|duckduck|facebook|whatsapp|twitter|telegram|lighthouse/i.test(navigator.userAgent)) return;
+  var want = null;
+  try { want = localStorage.getItem('bar-lang'); } catch (e) {}
+  if (!want) {
+    var langs = navigator.languages || [navigator.language || 'es'];
+    for (var i = 0; i < langs.length && !want; i++) {
+      var l = String(langs[i]).toLowerCase();
+      if (/^(es|pt|it|gl|ca)/.test(l)) want = 'es';
+      else if (/^en/.test(l)) want = 'en';
+    }
+    want = want || 'en';
+  }
+  if (want !== here) location.replace((want === 'en' ? root + 'en/' : root) + location.search + location.hash);
+})();
+</script>
+<meta name="description" content="{{meta.desc}}">
+<meta name="keywords" content="{{meta.keywords}}">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="{{url}}">
+<link rel="alternate" hreflang="es" href="https://sistemabar.com.ar/">
+<link rel="alternate" hreflang="en" href="https://sistemabar.com.ar/en/">
+<link rel="alternate" hreflang="x-default" href="https://sistemabar.com.ar/en/">
+<meta name="theme-color" content="#1b1f1c">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="{{meta.locale}}">
+<meta property="og:site_name" content="SISTEMA BAR">
+<meta property="og:title" content="{{meta.ogTitle}}">
+<meta property="og:description" content="{{meta.ogDesc}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="https://sistemabar.com.ar/{{og}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{meta.ogTitle}}">
+<meta name="twitter:description" content="{{meta.ogDesc}}">
+<meta name="twitter:image" content="https://sistemabar.com.ar/{{og}}">
+<link rel="manifest" href="{{root}}manifest.webmanifest">
+<link rel="icon" href="{{root}}icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="{{root}}icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SISTEMA BAR">
+<link rel="preload" href="{{root}}fonts/rubik-dirt.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{root}}style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SISTEMA BAR","alternateName":{{json:brand.tag}},"applicationCategory":"SportsApplication","operatingSystem":"Android, iOS, Windows, macOS","inLanguage":"{{lang}}","url":"{{url}}","description":{{json:meta.appDesc}},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":{{json:faqld.q1}},"acceptedAnswer":{"@type":"Answer","text":{{json:faqld.a1}}}},
+{"@type":"Question","name":{{json:faqld.q2}},"acceptedAnswer":{"@type":"Answer","text":{{json:faqld.a2}}}},
+{"@type":"Question","name":{{json:faqld.q3}},"acceptedAnswer":{"@type":"Answer","text":{{json:faqld.a3}}}},
+{"@type":"Question","name":{{json:faqld.q4}},"acceptedAnswer":{"@type":"Answer","text":{{json:faqld.a4}}}}]}
+</script>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+</head>
+<body data-root="{{root}}">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="chalk"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter>
+    <symbol id="logo" viewBox="0 0 200 200">
+      <path id="ring" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0" fill="none"/>
+      <circle cx="100" cy="100" r="96" fill="#1b1f1c" stroke="#efe8d8" stroke-width="5"/>
+      <circle cx="100" cy="100" r="85" fill="none" stroke="#efe8d8" stroke-width="1.6" stroke-dasharray="3 5"/>
+      <text font-family="Rubik Dirt, Impact, sans-serif" font-size="15" letter-spacing="3.9" fill="#f5b82e"><textPath href="#ring">★ SISTEMA BAR ★ EST. 2026 ★ VAR ★</textPath></text>
+      <g filter="url(#chalk)" transform="translate(100 82) scale(0.78) translate(-100 -84)">
+        <path d="M74 66 h46 v52 a8 8 0 0 1 -8 8 h-30 a8 8 0 0 1 -8 -8 z" fill="#f5b82e" stroke="#efe8d8" stroke-width="4"/>
+        <path d="M120 76 h9 a9 9 0 0 1 9 9 v14 a9 9 0 0 1 -9 9 h-9" fill="none" stroke="#efe8d8" stroke-width="5"/>
+        <path d="M84 76 v40 M97 76 v40 M110 76 v40" stroke="#c98a0c" stroke-width="3"/>
+        <circle cx="80" cy="62" r="10" fill="#efe8d8"/><circle cx="96" cy="58" r="12" fill="#efe8d8"/><circle cx="113" cy="62" r="10" fill="#efe8d8"/>
+        <circle cx="97" cy="47" r="10" fill="#fff" stroke="#1b1f1c" stroke-width="2"/>
+        <path d="M97 42 l4.5 3.3 -1.7 5.3 h-5.6 l-1.7 -5.3 z" fill="#1b1f1c"/>
+      </g>
+      <text x="100" y="149" text-anchor="middle" font-family="Rubik Dirt, Impact, sans-serif" font-size="31" fill="#efe8d8" letter-spacing="2">BAR</text>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <a class="brand" href="{{root}}{{langPath}}" aria-label="SISTEMA BAR">
+    <svg class="brand-logo"><use href="#logo"/></svg>
+    <span class="brand-txt"><span class="wordmark">SISTEMA BAR</span><span class="tag">{{brand.tag}}</span></span>
+  </a>
+  <div class="top-right">
+    <a id="lang-switch" class="lang" href="{{otherHref}}" title="{{lang.switchTitle}}" hreflang="{{otherLang}}">{{lang.switch}}</a>
+    <div id="status" class="status">{{status.off}}</div>
+  </div>
+</header>
+
+<main>
+  <!-- ============================ LANDING ============================ -->
+  <section id="s-home" class="screen">
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="kicker">{{hero.kicker}}</div>
+        <h1><span class="h1a">{{hero.h1a}}</span> <span class="hl">{{hero.h1b}}</span> <span class="h1c">{{hero.h1c}}</span></h1>
+        <p class="lead">{{hero.sub}}</p>
+        <div class="big-buttons">
+          <button class="btn primary xl" data-go="s-create">🧑‍⚖️ {{cta.create}}<small>{{cta.createSub}}</small></button>
+          <button class="btn xl" data-go="s-join">📲 {{cta.join}}<small>{{cta.joinSub}}</small></button>
+        </div>
+        <button class="btn ghost install" id="btn-install" hidden>⬇️ {{cta.install}}</button>
+        <p class="hand-note">↑ {{hero.note}}</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="stamp">{{hero.stamp}}</div>
+        <svg class="board" viewBox="0 0 400 300">
+          <g filter="url(#chalk)" fill="none" stroke="#efe8d8" stroke-width="3" stroke-linecap="round">
+            <rect x="14" y="14" width="372" height="272" rx="4"/>
+            <line x1="200" y1="14" x2="200" y2="286"/>
+            <circle cx="200" cy="150" r="42"/>
+            <rect x="14" y="90" width="56" height="120"/><rect x="330" y="90" width="56" height="120"/>
+            <path d="M92 70 l16 16 M108 70 l-16 16"/><path d="M110 205 l16 16 M126 205 l-16 16"/>
+            <circle cx="282" cy="100" r="10"/><circle cx="290" cy="208" r="10"/><circle cx="250" cy="150" r="10"/>
+            <path d="M118 90 C 170 60, 230 60, 268 92" stroke-dasharray="8 8"/><path d="M258 82 l12 10 -15 4"/>
+            <path d="M134 210 C 200 250, 270 240, 320 168" stroke="#f5b82e" stroke-dasharray="8 8"/><path d="M308 170 l13 -4 1 14" stroke="#f5b82e"/>
+            <ellipse cx="342" cy="150" rx="30" ry="22" stroke="#e04a3a" stroke-width="4"/>
+          </g>
+          <text x="300" y="262" font-family="Permanent Marker, cursive" font-size="24" fill="#e04a3a" transform="rotate(-8 300 262)">{{art.offside}}</text>
+          <text x="40" y="52" font-family="Permanent Marker, cursive" font-size="20" fill="#f5b82e" transform="rotate(-4 40 52)">{{art.plan}}</text>
+        </svg>
+        <svg class="hero-logo"><use href="#logo"/></svg>
+      </div>
+    </div>
+
+    <div class="ticker" aria-hidden="true"><div class="ticker-track">{{ticker}}</div></div>
+
+    <section class="menu-board">
+      <div class="menu-head">
+        <h2>{{menu.title}}</h2>
+        <p class="hand">{{menu.sub}}</p>
+      </div>
+      <ul class="menu-list">
+        <li><span class="mi-ico">📹</span><div class="mi-body"><div class="mi-row"><b>{{menu.i1n}}</b><i></i><span class="price">{{menu.price}}</span></div><p>{{menu.i1d}}</p></div></li>
+        <li><span class="mi-ico">🍺</span><div class="mi-body"><div class="mi-row"><b>{{menu.i2n}}</b><i></i><span class="price">{{menu.price}}</span></div><p>{{menu.i2d}}</p></div></li>
+        <li><span class="mi-ico">🐢</span><div class="mi-body"><div class="mi-row"><b>{{menu.i3n}}</b><i></i><span class="price">{{menu.price}}</span></div><p>{{menu.i3d}}</p></div></li>
+        <li><span class="mi-ico">🎙️</span><div class="mi-body"><div class="mi-row"><b>{{menu.i4n}}</b><i></i><span class="price">{{menu.price}}</span></div><p>{{menu.i4d}}</p></div></li>
+        <li><span class="mi-ico">🟥</span><div class="mi-body"><div class="mi-row"><b>{{menu.i5n}}</b><i></i><span class="price">{{menu.price}}</span></div><p>{{menu.i5d}}</p></div></li>
+        <li><span class="mi-ico">📱</span><div class="mi-body"><div class="mi-row"><b>{{menu.i6n}}</b><i></i><span class="price">{{menu.price}}</span></div><p>{{menu.i6d}}</p></div></li>
+      </ul>
+    </section>
+
+    <div class="ad-slot" data-slot="landing1"></div>
+
+    <div class="two-col">
+      <section class="rules-note">
+        <div class="tape"></div>
+        <h2>{{rules.title}}</h2>
+        <p class="pin">{{rules.pin}}</p>
+        <ol>
+          <li>{{rules.r1}}</li><li>{{rules.r2}}</li><li>{{rules.r3}}</li>
+          <li>{{rules.r4}}</li><li>{{rules.r5}}</li><li>{{rules.r6}}</li>
+        </ol>
+      </section>
+      <section class="how">
+        <h2>{{how.title}}</h2>
+        <ol class="steps">
+          <li><span class="num">1</span><div><b>{{how.s1t}}</b><p>{{how.s1}}</p></div></li>
+          <li><span class="num">2</span><div><b>{{how.s2t}}</b><p>{{how.s2}}</p></div></li>
+          <li><span class="num">3</span><div><b>{{how.s3t}}</b><p>{{how.s3}}</p></div></li>
+          <li><span class="num">4</span><div><b>{{how.s4t}}</b><p>{{how.s4}}</p></div></li>
+        </ol>
+      </section>
+    </div>
+
+    <section class="faq-wrap">
+      <h2>{{faq.title}}</h2>
+      <details class="faq"><summary>{{faq.q1}}</summary><p>{{faq.a1}}</p></details>
+      <details class="faq"><summary>{{faq.q2}}</summary><p>{{faq.a2}}</p></details>
+      <details class="faq"><summary>{{faq.q3}}</summary><p>{{faq.a3}}</p></details>
+      <details class="faq"><summary>{{faq.q4}}</summary><p>{{faq.a4}}</p></details>
+    </section>
+
+    <div class="cta-end">
+      <button class="btn primary xl" data-go="s-create">🧑‍⚖️ {{cta.create}}<small>{{cta.createSub}}</small></button>
+    </div>
+
+    <div class="ad-slot" data-slot="landing2"></div>
+    <footer class="foot">
+      <svg class="foot-logo"><use href="#logo"/></svg>
+      <p>{{footer.line}}</p>
+      <p><a href="{{root}}privacidad.html{{privAnchor}}">{{footer.privacy}}</a> · <a href="{{otherHref}}" hreflang="{{otherLang}}">{{lang.switchTitle}}</a></p>
+    </footer>
+  </section>
+
+  <!-- ============================ CREAR ============================ -->
+  <section id="s-create" class="screen" hidden>
+    <h2 class="screen-title">{{create.title}}</h2>
+    <form id="f-create" class="card form">
+      <label>{{create.name}}<input name="name" required maxlength="24" placeholder="{{create.namePh}}"></label>
+      <div class="row2">
+        <label>{{create.teamA}}<input name="a" required maxlength="20" value="{{create.teamAVal}}"></label>
+        <label>{{create.teamB}}<input name="b" required maxlength="20" value="{{create.teamBVal}}"></label>
+      </div>
+      <div class="row2">
+        <label>{{create.max}}<input name="max" type="number" min="1" max="10" value="3"></label>
+        <label>{{create.buffer}}
+          <select name="buffer">
+            <option value="60">{{create.b60}}</option>
+            <option value="120" selected>{{create.b120}}</option>
+            <option value="180">{{create.b180}}</option>
+          </select>
+        </label>
+      </div>
+      <button class="btn primary" type="submit">⚽ {{create.submit}}</button>
+      <button class="btn ghost" type="button" data-go="s-home">{{back}}</button>
+    </form>
+    <div class="ad-slot" data-slot="forms"></div>
+  </section>
+
+  <!-- ============================ UNIRSE ============================ -->
+  <section id="s-join" class="screen" hidden>
+    <h2 class="screen-title">{{join.title}}</h2>
+    <form id="f-join" class="card form">
+      <label>{{join.code}}<input name="code" required maxlength="5" autocapitalize="characters" placeholder="ABCDE" class="code-input"></label>
+      <label>{{join.name}}<input name="name" required maxlength="24" placeholder="{{join.namePh}}"></label>
+      <button class="btn primary" type="submit">{{join.submit}}</button>
+      <button class="btn ghost" type="button" data-go="s-home">{{back}}</button>
+    </form>
+    <div class="ad-slot" data-slot="forms"></div>
+  </section>
+
+  <!-- ============================ LADO ============================ -->
+  <section id="s-role" class="screen" hidden>
+    <h2 class="screen-title">{{role.title}}</h2>
+    <p class="muted">{{role.sub}}</p>
+    <div class="card form">
+      <label>{{role.cam}}
+        <select id="cam-facing">
+          <option value="environment" selected>{{role.rear}}</option>
+          <option value="user">{{role.front}}</option>
+        </select>
+      </label>
+      <button class="btn primary xl" id="btn-side-0">📹</button>
+      <button class="btn primary xl" id="btn-side-1">📹</button>
+    </div>
+  </section>
+
+  <!-- ============================ CÁMARA ============================ -->
+  <section id="s-camera" class="screen" hidden>
+    <div class="scoreboard" id="cam-score"></div>
+    <div class="cam-wrap">
+      <video id="cam-preview" autoplay muted playsinline></video>
+      <div class="rec"><span class="dot"></span> {{cam.rec}} <b id="cam-buffer">2:00</b></div>
+      <div class="cam-label" id="cam-label">Cam</div>
+    </div>
+    <div class="card controls">
+      <label class="inline">{{cam.sec}}
+        <select id="cam-sec">
+          <option value="15">15 s</option>
+          <option value="30" selected>30 s</option>
+          <option value="60">60 s</option>
+          <option value="120">2 min</option>
+        </select>
+      </label>
+      <button class="btn primary xl challenge" id="btn-challenge">🍺 {{cam.challenge}}<small>{{cam.challengeSub}}</small></button>
+      <button class="btn" id="btn-suggest">🤔 {{cam.suggest}}</button>
+      <div id="cam-msg" class="muted">{{cam.hint}}</div>
+      <div class="muted small">{{cam.sent}}: <b id="cam-sent">0</b></div>
+    </div>
+  </section>
+
+  <!-- ============================ ÁRBITRO ============================ -->
+  <section id="s-panel" class="screen" hidden>
+    <div class="scoreboard" id="scoreboard"></div>
+
+    <div class="card share" id="share">
+      <div>
+        <div class="muted">{{panel.code}}</div>
+        <div class="code" id="share-code">-----</div>
+        <div class="share-btns">
+          <button class="btn small" id="btn-copy">{{panel.copy}}</button>
+          <button class="btn small" id="btn-share">{{panel.share}}</button>
+        </div>
+      </div>
+      <img id="share-qr" alt="QR" width="132" height="132">
+    </div>
+
+    <div class="card controls">
+      <label class="inline">{{cam.sec}}
+        <select id="rv-sec">
+          <option value="15">15 s</option>
+          <option value="30" selected>30 s</option>
+          <option value="60">60 s</option>
+          <option value="120">2 min</option>
+        </select>
+      </label>
+      <button class="btn primary" id="btn-ref-review">🎬 {{panel.refReview}}</button>
+      <button class="btn ghost small" id="btn-reset">🔁 {{panel.reset}}</button>
+    </div>
+
+    <div class="card review" id="review" hidden>
+      <div class="rv-head">
+        <div>
+          <div class="rv-title" id="rv-title"></div>
+          <div class="rv-phrase" id="rv-phrase"></div>
+        </div>
+        <div class="rv-live" id="rv-badge">{{rv.live}}</div>
+      </div>
+      <div class="rv-angles" id="rv-angles"></div>
+      <div class="rv-timeline">
+        <input type="range" id="rv-slider" min="0" max="1000" value="0">
+        <div class="rv-time" id="rv-time">{{rv.waitShort}}</div>
+      </div>
+      <div class="rv-ctrls">
+        <button class="btn small" data-step="-1000">−1s</button>
+        <button class="btn small" data-step="-33">{{rv.frameBack}}</button>
+        <button class="btn small primary" id="rv-play">▶</button>
+        <button class="btn small" data-step="33">{{rv.frameFwd}}</button>
+        <button class="btn small" data-step="1000">+1s</button>
+        <select id="rv-rate">
+          <option value="0.1">0.1×</option>
+          <option value="0.25">0.25×</option>
+          <option value="0.5" selected>0.5×</option>
+          <option value="1">1×</option>
+        </select>
+      </div>
+      <div class="rv-verdict" id="verdict-btns">
+        <button class="btn ok" id="btn-keep">✅ {{rv.keep}}</button>
+        <button class="btn warn" id="btn-change">🔄 {{rv.change}}</button>
+        <button class="btn ghost small" id="btn-sanc-0">🟥</button>
+        <button class="btn ghost small" id="btn-sanc-1">🟥</button>
+        <button class="btn ghost small wide" id="btn-cancel">✖ {{rv.cancel}}</button>
+      </div>
+      <div class="rv-verdict" id="replay-btns" hidden>
+        <button class="btn wide" id="btn-close-replay">{{rv.close}}</button>
+      </div>
+      <p class="muted small" id="rv-help">{{rv.help}}</p>
+    </div>
+
+    <h3 class="sec-title">📺 {{panel.live}}</h3>
+    <div class="live-grid" id="live-grid"><div class="empty">{{panel.liveEmpty}}</div></div>
+
+    <h3 class="sec-title">🔒 {{panel.saved}}</h3>
+    <ul class="history" id="saved"><li class="muted">{{panel.savedEmpty}}</li></ul>
+
+    <h3 class="sec-title">📜 {{panel.hist}}</h3>
+    <ul class="history" id="history"><li class="muted">{{panel.histEmpty}}</li></ul>
+
+    <h3 class="sec-title">👥 {{panel.people}}</h3>
+    <ul class="people" id="people"></ul>
+    <div class="ad-slot" data-slot="panel"></div>
+  </section>
+
+  <!-- ============================ CHAT ============================ -->
+  <section id="chat" class="card chat" hidden>
+    <div class="chat-log" id="chat-log"></div>
+    <form id="f-chat" class="chat-form">
+      <input id="chat-input" maxlength="300" placeholder="{{chat.ph}}" autocomplete="off">
+      <button class="btn small primary">{{chat.send}}</button>
+    </form>
+    <div class="ptt-row">
+      <button class="btn ptt" id="btn-ptt">🎙️ {{ptt}}</button>
+      <label class="inline"><input type="checkbox" id="mic-open"> {{micOpen}}</label>
+    </div>
+  </section>
+</main>
+
+<div id="audio-sink" hidden></div>
+<div id="toasts" class="toasts"></div>
+<div id="verdict" class="verdict-overlay" hidden></div>
+
+<script src="{{root}}config.js"></script>
+<script src="{{root}}i18n.js"></script>
+<script src="{{root}}app.js"></script>
+</body>
+</html>

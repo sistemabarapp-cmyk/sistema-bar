@@ -1,4 +1,6 @@
-# SISTEMA BAR 🍺 · Básicamente Amigos Reclamando
+# SISTEMA BAR 🍺
+
+**Básicamente Amigos Reclamando** · *Banter And Replays*
 
 **¿Te desafiaron a un partido de fútbol? Hacela completa y poné de manera gratuita el SISTEMA BAR.**
 
@@ -24,6 +26,16 @@ El VAR casero y gratis para fútbol 5, 7 y 11 entre amigos, torneos internos y d
 
 ### En la revisión
 Ángulos sincronizados, cámara lenta (0.1× a 1×), cuadro por cuadro, ±1 segundo, línea de tiempo y pantalla grande al tocar un ángulo.
+
+## Idiomas 🇦🇷 🇬🇧
+- Español en `/` e inglés en `/en/`. Cada página tiene sus propios títulos, descripción y datos para Google (con `hreflang`).
+- La primera vez, la página detecta el idioma del celular y te lleva al que corresponde (español, portugués, italiano o catalán → español; inglés y el resto → inglés). El botón **ES / EN** del encabezado lo cambia y lo recuerda.
+- Dentro de un partido cada celular ve todo en su idioma: entre celulares viajan claves, no textos.
+- **Para editar textos:** cambiá `i18n.js` (o la estructura en `src/template.html`) y corré `python3 build.py`, que genera `index.html` y `en/index.html`.
+- **Para sumar un idioma:** agregá un bloque en `i18n.js` y una entrada en `PAGES` de `build.py`.
+
+## Diseño
+Concepto “pizarra de bar + pizarra táctica”: tiza, madera, cinta, sellos y cerveza. Tipografías Rubik Dirt (OFL), Permanent Marker (Apache 2.0) e Inter (OFL), alojadas en `fonts/`.
 
 ## Tecnología (todo gratis)
 - HTML + CSS + JavaScript, sin servidor propio. Hosting gratis en GitHub Pages.
