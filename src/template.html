@@ -49,13 +49,13 @@
 <meta name="twitter:description" content="{{meta.ogDesc}}">
 <meta name="twitter:image" content="https://sistemabar.com.ar/{{og}}">
 <link rel="manifest" href="{{root}}manifest.webmanifest">
-<link rel="icon" href="{{root}}icon.svg" type="image/svg+xml">
-<link rel="icon" href="{{root}}icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="{{root}}icon-192.png">
+<link rel="icon" href="{{root}}icon.svg?v={{v}}" type="image/svg+xml">
+<link rel="icon" href="{{root}}icon-192.png?v={{v}}" type="image/png">
+<link rel="apple-touch-icon" href="{{root}}icon-192.png?v={{v}}">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="{{brand.name}}">
 <link rel="preload" href="{{root}}fonts/rubik-dirt.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{{root}}style.css">
+<link rel="stylesheet" href="{{root}}style.css?v={{v}}">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":{{json:brand.name}},"alternateName":{{json:brand.tag}},"applicationCategory":"SportsApplication","operatingSystem":"Android, iOS, Windows, macOS","inLanguage":"{{htmlLang}}","url":"{{url}}","description":{{json:meta.appDesc}},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
@@ -362,8 +362,8 @@
 <div id="toasts" class="toasts"></div>
 <div id="verdict" class="verdict-overlay" hidden></div>
 
-<script src="{{root}}config.js"></script>
-<script src="{{root}}i18n.js"></script>
-<script src="{{root}}app.js"></script>
+<script src="{{root}}config.js?v={{v}}"></script>
+<script src="{{root}}i18n.js?v={{v}}"></script>
+<script src="{{root}}app.js?v={{v}}"></script>
 </body>
 </html>
