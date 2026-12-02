@@ -147,8 +147,8 @@ window.I18N = {
   "rv.replay": "REPETICIÓN",
   "rv.wait": "Esperando el video de las cámaras…",
   "rv.waitShort": "esperando video…",
-  "rv.help": "Tocá un ángulo para verlo en grande.",
-  "rv.help10": "Tocá un ángulo para verlo en grande. Arrancamos en los últimos 10 segundos.",
+  "rv.help": "Tocá un ángulo para verlo en pantalla completa.",
+  "rv.help10": "Tocá un ángulo para verlo en pantalla completa. Arrancamos en los últimos 10 segundos.",
   "rv.keep": "Se mantiene lo cobrado",
   "rv.change": "Se cambia la decisión",
   "rv.sanc": "{team} no grabó la jugada",
@@ -287,7 +287,10 @@ window.I18N = {
   "why.camPaused": "la cámara está en pausa: pantalla bloqueada, otra app o llamada",
   "why.recorder": "este celu no pudo grabar",
   "why.noSignal": "sin señal hace 15 segundos: se cortó internet o se bloqueó el celu",
-  "t.youStopped": "Tu cámara dejó de grabar ({why}). Volvé a la app y dejá la pantalla prendida."
+  "t.youStopped": "Tu cámara dejó de grabar ({why}). Volvé a la app y dejá la pantalla prendida.",
+  "fs.close": "Cerrar",
+  "fs.other": "Otra cámara",
+  "panel.fsHint": "Tocá una cámara para verla en pantalla completa."
  },
  "en": {
   "meta.title": "BAR System · Free VAR system for friendly football matches | Video review on your phone",
@@ -436,8 +439,8 @@ window.I18N = {
   "rv.replay": "REPLAY",
   "rv.wait": "Waiting for the cameras' video…",
   "rv.waitShort": "waiting for video…",
-  "rv.help": "Tap an angle to make it big.",
-  "rv.help10": "Tap an angle to make it big. Starting at the last 10 seconds.",
+  "rv.help": "Tap an angle to see it full screen.",
+  "rv.help10": "Tap an angle to see it full screen. Starting at the last 10 seconds.",
   "rv.keep": "Decision stands",
   "rv.change": "Decision overturned",
   "rv.sanc": "{team} didn't film it",
@@ -576,7 +579,10 @@ window.I18N = {
   "why.camPaused": "camera paused: screen locked, another app or a call",
   "why.recorder": "this phone couldn't record",
   "why.noSignal": "no signal for 15 seconds: internet dropped or phone locked",
-  "t.youStopped": "Your camera stopped recording ({why}). Go back to the app and keep the screen on."
+  "t.youStopped": "Your camera stopped recording ({why}). Go back to the app and keep the screen on.",
+  "fs.close": "Close",
+  "fs.other": "Other camera",
+  "panel.fsHint": "Tap a camera to see it full screen."
  },
  "uk": {
   "meta.title": "BAR System · Free VAR for five-a-side & Sunday league | Review the play on your phone",
@@ -725,8 +731,8 @@ window.I18N = {
   "rv.replay": "REPLAY",
   "rv.wait": "Waiting for the cameras' video…",
   "rv.waitShort": "waiting for video…",
-  "rv.help": "Tap an angle to make it big.",
-  "rv.help10": "Tap an angle to make it big. Starting at the last 10 seconds.",
+  "rv.help": "Tap an angle to see it full screen.",
+  "rv.help10": "Tap an angle to see it full screen. Starting at the last 10 seconds.",
   "rv.keep": "Decision stands",
   "rv.change": "Decision overturned",
   "rv.sanc": "{team} didn't film it",
@@ -865,7 +871,10 @@ window.I18N = {
   "why.camPaused": "camera paused: screen locked, another app or a call",
   "why.recorder": "this phone couldn't record",
   "why.noSignal": "no signal for 15 seconds: internet dropped or phone locked",
-  "t.youStopped": "Your camera stopped recording ({why}). Go back to the app and keep the screen on."
+  "t.youStopped": "Your camera stopped recording ({why}). Go back to the app and keep the screen on.",
+  "fs.close": "Close",
+  "fs.other": "Other camera",
+  "panel.fsHint": "Tap a camera to see it full screen."
  },
  "us": {
   "meta.title": "BAR System · Free VAR for pickup soccer & rec leagues | Review the play on your phone",
@@ -1014,8 +1023,8 @@ window.I18N = {
   "rv.replay": "REPLAY",
   "rv.wait": "Waiting for the cameras' video…",
   "rv.waitShort": "waiting for video…",
-  "rv.help": "Tap an angle to make it big.",
-  "rv.help10": "Tap an angle to make it big. Starting at the last 10 seconds.",
+  "rv.help": "Tap an angle to see it full screen.",
+  "rv.help10": "Tap an angle to see it full screen. Starting at the last 10 seconds.",
   "rv.keep": "Call stands",
   "rv.change": "Decision overturned",
   "rv.sanc": "{team} didn't film it",
@@ -1154,6 +1163,9 @@ window.I18N = {
   "why.camPaused": "camera paused: screen locked, another app or a call",
   "why.recorder": "this phone couldn't record",
   "why.noSignal": "no signal for 15 seconds: internet dropped or phone locked",
-  "t.youStopped": "Your camera stopped recording ({why}). Go back to the app and keep the screen on."
+  "t.youStopped": "Your camera stopped recording ({why}). Go back to the app and keep the screen on.",
+  "fs.close": "Close",
+  "fs.other": "Other camera",
+  "panel.fsHint": "Tap a camera to see it full screen."
  }
 };

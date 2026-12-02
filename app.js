@@ -612,17 +612,78 @@ function addLiveTile(id, name, stream) {
     n = el('div', 'tile'); n.id = 'live-' + id;
     const v = el('video'); v.autoplay = true; v.muted = true; v.playsInline = true;
     n.append(v, el('div', 'lbl', '● ' + name));
-    n.onclick = () => n.classList.toggle('big');
+    n.append(el('div', 'fs-icon', '⛶'));
+    n.onclick = () => openFull(n);
     grid.append(n);
   }
   const v = n.querySelector('video');
   v.srcObject = stream; v.play().catch(() => {});
 }
 function removeTile(id) {
+  if (FS.tile?.id === 'live-' + id) closeFull();
   document.getElementById('live-' + id)?.remove();
   const grid = $('#live-grid');
   if (grid && !grid.querySelector('.tile') && !grid.querySelector('.empty')) grid.append(el('div', 'empty', t('panel.liveEmpty')));
 }
+
+
+/* -------------------------- Pantalla completa -------------------------- */
+// Cualquier cámara (en vivo o en revisión) se puede ver a pantalla completa.
+// En la revisión, los controles (play, cuadro a cuadro, línea de tiempo) viajan con ella.
+const FS = { tile: null, bar: null, ctrls: null, home: null };
+function openFull(tile) {
+  if (FS.tile === tile) return;
+  if (FS.tile) closeFull(true);
+  FS.tile = tile;
+  tile.classList.add('fs');
+  document.body.classList.add('noscroll');
+  const bar = el('div', 'fs-bar');
+  const siblings = [...tile.parentElement.querySelectorAll(':scope > .tile')];
+  if (siblings.length > 1) {
+    const other = el('button', 'btn small', '🔁 ' + t('fs.other'));
+    other.onclick = e => { e.stopPropagation(); const i = siblings.indexOf(tile); openFull(siblings[(i + 1) % siblings.length]); };
+    bar.append(other);
+  }
+  const close = el('button', 'btn small primary', '✕ ' + t('fs.close'));
+  close.onclick = e => { e.stopPropagation(); closeFull(); };
+  bar.append(close);
+  tile.append(bar); FS.bar = bar;
+  if (tile.closest('#review')) {
+    const c = el('div', 'fs-ctrls'); c.onclick = e => e.stopPropagation();
+    FS.home = $('.rv-ctrls').parentElement;
+    c.append($('.rv-timeline'), $('.rv-ctrls'));
+    tile.append(c); FS.ctrls = c;
+  }
+  // Pantalla completa real sobre toda la página (así se puede cambiar de cámara sin salir).
+  const root = document.documentElement;
+  const req = root.requestFullscreen || root.webkitRequestFullscreen;
+  if (req && !document.fullscreenElement && !document.webkitFullscreenElement) {
+    try { Promise.resolve(req.call(root)).then(() => screen.orientation?.lock?.('landscape')).catch(() => {}); } catch {}
+  }
+  const v = tile.querySelector('video'); if (v && v.srcObject) v.play().catch(() => {});
+}
+function closeFull(switching) {
+  const tile = FS.tile; if (!tile) return;
+  FS.tile = null;
+  tile.classList.remove('fs');
+  FS.bar?.remove(); FS.bar = null;
+  if (FS.ctrls) {
+    const help = $('#rv-help');
+    help.before($('.rv-timeline'), $('.rv-ctrls'));
+    FS.ctrls.remove(); FS.ctrls = null;
+  }
+  if (!switching) {
+    document.body.classList.remove('noscroll');
+    try { screen.orientation?.unlock?.(); } catch {}
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      try { Promise.resolve((document.exitFullscreen || document.webkitExitFullscreen).call(document)).catch(() => {}); } catch {}
+    }
+  }
+}
+const onFsChange = () => { if (!document.fullscreenElement && !document.webkitFullscreenElement && FS.tile) closeFull(); };
+document.addEventListener('fullscreenchange', onFsChange);
+document.addEventListener('webkitfullscreenchange', onFsChange);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && FS.tile) closeFull(); });
 
 /* ------------------------- Grabación en memoria ------------------------ */
 function pickMime() {
@@ -733,6 +794,7 @@ function openReview(rv, replay, extraPhrase) {
 }
 function closeReview() {
   const R = S.review; if (!R) return;
+  if (FS.tile && FS.tile.closest('#review')) closeFull();
   cancelAnimationFrame(R.raf); clearTimeout(R.timeout);
   for (const a of R.angles.values()) { a.v.pause(); a.v.removeAttribute('src'); a.segs.forEach(s => s && URL.revokeObjectURL(s.url)); }
   S.review = null;
@@ -747,7 +809,8 @@ function getAngle(R, camId, name, team) {
   const v = el('video'); v.muted = true; v.playsInline = true; v.preload = 'auto';
   const prog = el('div', 'prog', t('rv.receiving'));
   box.append(v, el('div', 'lbl', `📹 ${name || 'Cam'} · ${teamName(team)}`), prog);
-  box.onclick = () => box.classList.toggle('big');
+  box.append(el('div', 'fs-icon', '⛶'));
+  box.onclick = () => openFull(box);
   $('#rv-angles').append(box);
   a = { camId, name, team, box, v, prog, segs: [], n: null, got: 0, k: -1, ready: false };
   R.angles.set(camId, a);
