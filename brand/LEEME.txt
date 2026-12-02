@@ -1,0 +1,14 @@
+SISTEMA BAR / BAR System · Kit de logo
+
+logo-app.svg / .png            -> con fondo oscuro redondeado (ícono de app, stickers, redes)
+logo-fondo-claro.svg / .png    -> sin fondo, para remeras blancas o claras, tazas, papel
+logo-fondo-oscuro.svg / .png   -> sin fondo, para remeras negras u oscuras (el asa del chopp va en crema)
+
+Los .svg se pueden agrandar sin perder calidad: son los que conviene mandar a la imprenta.
+Los .png miden 2048 x 2048 px con fondo transparente.
+
+Colores:
+  Ámbar cerveza  #F5B82E
+  Espuma         #FFF7E2
+  Pizarra/tinta  #1B1F1C
+  Blanco pelota  #FFFFFF

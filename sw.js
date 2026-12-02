@@ -1,7 +1,7 @@
 // Service worker de SISTEMA BAR: permite instalar la app y abrirla más rápido.
-const CACHE = 'sistema-bar-v4';
+const CACHE = 'sistema-bar-v5';
 const FILES = ['./', 'index.html', 'en/', 'en/index.html', 'uk/', 'uk/index.html', 'us/', 'us/index.html', 'style.css', 'app.js', 'i18n.js', 'config.js', 'manifest.webmanifest',
-  'icon-192.png', 'icon-512.png', 'fonts/rubik-dirt.woff2', 'fonts/permanent-marker.woff2', 'fonts/inter-400.woff2', 'fonts/inter-600.woff2', 'fonts/inter-800.woff2'];
+  'icon.svg', 'icon-192.png', 'icon-512.png', 'fonts/rubik-dirt.woff2', 'fonts/permanent-marker.woff2', 'fonts/inter-400.woff2', 'fonts/inter-600.woff2', 'fonts/inter-800.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))));
