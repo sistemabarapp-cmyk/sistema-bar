@@ -43,6 +43,9 @@ El VAR casero y gratis para fútbol 5, 7 y 11 entre amigos, torneos internos y d
 - **Para editar textos:** cambiá `i18n.js` (o la estructura en `src/template.html`) y corré `python3 build.py`, que genera `index.html`, `en/index.html`, `uk/index.html` y `us/index.html`.
 - **Para sumar un idioma:** agregá un bloque en `i18n.js` y una entrada en `PAGES` de `build.py`.
 
+## Logo
+Kit para estampar (remeras, tazas, stickers) en `brand/`: versión con fondo, para fondo claro y para fondo oscuro, en SVG y PNG de 2048 px. Ver `brand/LEEME.txt`.
+
 ## Diseño
 Concepto “pizarra de bar + pizarra táctica”: tiza, madera, cinta, sellos y cerveza. Tipografías Rubik Dirt (OFL), Permanent Marker (Apache 2.0) e Inter (OFL), alojadas en `fonts/`.
 
