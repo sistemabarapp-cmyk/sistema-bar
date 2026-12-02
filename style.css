@@ -310,3 +310,9 @@ input:focus, select:focus { outline: none; border-color: var(--amber); }
 /* --------------------------- Página legal --------------------------- */
 .legal { max-width: 760px; margin: 16px auto; line-height: 1.6; }
 .legal h2 { color: var(--amber); }
+
+/* Línea que explica qué es (clara para cualquier país) */
+.what {
+  display: inline-block; margin: 10px 0 0; padding: 6px 12px; font-weight: 800; font-size: 15px;
+  color: var(--ink); background: var(--paper); border-radius: 4px; box-shadow: 3px 3px 0 #000; transform: rotate(-1deg);
+}

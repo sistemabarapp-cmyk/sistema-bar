@@ -3,25 +3,37 @@
   <url>
     <loc>https://sistemabar.com.ar/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://sistemabar.com.ar/"/>
-    <xhtml:link rel="alternate" hreflang="en-GB" href="https://sistemabar.com.ar/en/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sistemabar.com.ar/en/"/>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://sistemabar.com.ar/uk/"/>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://sistemabar.com.ar/us/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://sistemabar.com.ar/us/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sistemabar.com.ar/en/"/>
     <changefreq>weekly</changefreq><priority>1.0</priority>
   </url>
   <url>
     <loc>https://sistemabar.com.ar/en/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://sistemabar.com.ar/"/>
-    <xhtml:link rel="alternate" hreflang="en-GB" href="https://sistemabar.com.ar/en/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sistemabar.com.ar/en/"/>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://sistemabar.com.ar/uk/"/>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://sistemabar.com.ar/us/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://sistemabar.com.ar/us/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sistemabar.com.ar/en/"/>
+    <changefreq>weekly</changefreq><priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://sistemabar.com.ar/uk/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sistemabar.com.ar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sistemabar.com.ar/en/"/>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://sistemabar.com.ar/uk/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://sistemabar.com.ar/us/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sistemabar.com.ar/en/"/>
     <changefreq>weekly</changefreq><priority>1.0</priority>
   </url>
   <url>
     <loc>https://sistemabar.com.ar/us/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://sistemabar.com.ar/"/>
-    <xhtml:link rel="alternate" hreflang="en-GB" href="https://sistemabar.com.ar/en/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sistemabar.com.ar/en/"/>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://sistemabar.com.ar/uk/"/>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://sistemabar.com.ar/us/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://sistemabar.com.ar/us/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sistemabar.com.ar/en/"/>
     <changefreq>weekly</changefreq><priority>1.0</priority>
   </url>
   <url><loc>https://sistemabar.com.ar/privacidad.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>

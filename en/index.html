@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BAR System · Free VAR for five-a-side &amp; Sunday league | Review the play on your phone</title>
+<title>BAR System · Free VAR system for friendly football matches | Video review on your phone</title>
 <script>
 /* Idioma y país: si no elegiste uno, te mandamos al que usa tu celu (no a los buscadores). */
 (function () {
@@ -11,40 +11,42 @@
   if (/bot|crawl|spider|slurp|google|bing|yandex|duckduck|facebook|whatsapp|twitter|telegram|lighthouse/i.test(navigator.userAgent)) return;
   var want = null;
   try { want = localStorage.getItem('bar-lang'); } catch (e) {}
-  if (want !== 'es' && want !== 'en' && want !== 'us') {
+  if (want !== 'es' && want !== 'en' && want !== 'uk' && want !== 'us') {
     want = null;
     var langs = navigator.languages || [navigator.language || 'es'];
     for (var i = 0; i < langs.length && !want; i++) {
       var l = String(langs[i]).toLowerCase();
       if (/^(es|pt|it|gl|ca)/.test(l)) want = 'es';
       else if (/^en-(us|ca|ph)/.test(l)) want = 'us';
-      else if (/^en/.test(l)) want = 'en';
+      else if (/^en-(gb|uk|ie|au|nz)/.test(l)) want = 'uk';
+      else if (/^en-/.test(l)) want = 'en';
+      else if (/^en$/.test(l)) { try { want = /^America\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? 'us' : (/^Europe\/(London|Dublin)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? 'uk' : 'en'); } catch (e) { want = 'en'; } }
     }
-    if (!want) { try { want = /^America\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? 'us' : 'en'; } catch (e) { want = 'en'; } }
+    want = want || 'en';
   }
   if (want !== here) location.replace(root + (want === 'es' ? '' : want + '/') + location.search + location.hash);
 })();
 </script>
-<meta name="description" content="The BAR System is free, homemade VAR for five-a-side, 7-a-side and 11-a-side football with your mates. Film on your phone, the ref reviews the play in slow motion from a tablet, with live chat and voice. No sign-up, no fees.">
-<meta name="keywords" content="free VAR app, VAR for five-a-side, homemade VAR, football video review app, Sunday league referee app, instant replay football phone, amateur football VAR, BAR system, BAR System app">
+<meta name="description" content="BAR System is a free VAR system for football matches between friends. Film with your phones, the referee reviews the play in slow motion on a phone or tablet, with live chat and voice. No sign-up, no fees, works worldwide.">
+<meta name="keywords" content="VAR for friends, free VAR app, VAR system amateur football, football video review app, referee replay app, friendly match VAR, BAR System">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sistemabar.com.ar/en/">
 <link rel="alternate" hreflang="es" href="https://sistemabar.com.ar/">
-<link rel="alternate" hreflang="en-GB" href="https://sistemabar.com.ar/en/">
+<link rel="alternate" hreflang="en" href="https://sistemabar.com.ar/en/">
+<link rel="alternate" hreflang="en-GB" href="https://sistemabar.com.ar/uk/">
 <link rel="alternate" hreflang="en-US" href="https://sistemabar.com.ar/us/">
-<link rel="alternate" hreflang="en" href="https://sistemabar.com.ar/us/">
-<link rel="alternate" hreflang="x-default" href="https://sistemabar.com.ar/us/">
+<link rel="alternate" hreflang="x-default" href="https://sistemabar.com.ar/en/">
 <meta name="theme-color" content="#1b1f1c">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="en_GB">
+<meta property="og:locale" content="en">
 <meta property="og:site_name" content="BAR System">
-<meta property="og:title" content="BAR System · Free VAR for football with your mates">
-<meta property="og:description" content="Been challenged to a match? Go all in and bring the BAR System, for free: film on your phone and let the replay settle it.">
+<meta property="og:title" content="BAR System · The free VAR system for football with friends">
+<meta property="og:description" content="Been challenged to a match? Go all in and bring the BAR System, for free: a VAR system for friendly matches that runs on your phones.">
 <meta property="og:url" content="https://sistemabar.com.ar/en/">
 <meta property="og:image" content="https://sistemabar.com.ar/og-en.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="BAR System · Free VAR for football with your mates">
-<meta name="twitter:description" content="Been challenged to a match? Go all in and bring the BAR System, for free: film on your phone and let the replay settle it.">
+<meta name="twitter:title" content="BAR System · The free VAR system for football with friends">
+<meta name="twitter:description" content="Been challenged to a match? Go all in and bring the BAR System, for free: a VAR system for friendly matches that runs on your phones.">
 <meta name="twitter:image" content="https://sistemabar.com.ar/og-en.jpg">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icon-192.png" type="image/png">
@@ -54,13 +56,13 @@
 <link rel="preload" href="../fonts/rubik-dirt.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BAR System","alternateName":"Banter And Replays","applicationCategory":"SportsApplication","operatingSystem":"Android, iOS, Windows, macOS","inLanguage":"en-GB","url":"https://sistemabar.com.ar/en/","description":"Free homemade VAR for football with friends and amateur leagues. Film on your phone and review plays in slow motion, with live chat and voice.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BAR System","alternateName":"The VAR for friends","applicationCategory":"SportsApplication","operatingSystem":"Android, iOS, Windows, macOS","inLanguage":"en","url":"https://sistemabar.com.ar/en/","description":"Free VAR system for football matches between friends and amateur tournaments. Film with your phones and review plays in slow motion, with live chat and voice.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Is the BAR System free?","acceptedAnswer":{"@type":"Answer","text":"Yes. 100% free, no subscription: it's supported by ads. All you need is phones with internet."}},
-{"@type":"Question","name":"What do I need for homemade VAR?","acceptedAnswer":{"@type":"Answer","text":"One phone (or tablet) for the ref and one phone per team to film from the touchline."}},
-{"@type":"Question","name":"How many times can you call the BAR?","acceptedAnswer":{"@type":"Answer","text":"Like tennis challenges: each team gets 3 per match. Get it wrong and you lose one. Get it right and you keep it."}},
+{"@type":"Question","name":"What do I need for homemade VAR?","acceptedAnswer":{"@type":"Answer","text":"One phone (or tablet) for the referee and one phone per team to film from the sideline."}},
+{"@type":"Question","name":"How many times can you call the BAR?","acceptedAnswer":{"@type":"Answer","text":"Like tennis challenges: each team gets 2 per match. Get it wrong and you lose one. Get it right and you keep it."}},
 {"@type":"Question","name":"Do I have to install an app?","acceptedAnswer":{"@type":"Answer","text":"No: it runs in the browser. If you like, add it to your home screen in one tap."}}]}
 </script>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -90,7 +92,7 @@
 <header class="top">
   <a class="brand" href="../en/" aria-label="BAR System">
     <svg class="brand-logo"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="wordmark">BAR System</span><span class="tag">Banter And Replays</span></span>
+    <span class="brand-txt"><span class="wordmark">BAR System</span><span class="tag">The VAR for friends</span></span>
   </a>
   <div class="top-right">
     <a id="lang-switch" class="lang" href="../" title="Cambiar a español" hreflang="es">ES</a>
@@ -103,15 +105,16 @@
   <section id="s-home" class="screen">
     <div class="hero">
       <div class="hero-copy">
-        <div class="kicker">Grassroots VAR · 100% free</div>
+        <div class="kicker">The VAR system for friendly matches · 100% free</div>
+        <p class="what">BAR System = a VAR system for football matches with friends.</p>
         <h1><span class="h1a">Been challenged to a match?</span> <span class="hl">Go all in</span> <span class="h1c">and bring the BAR System — for free.</span></h1>
-        <p class="lead">No more twenty-minute rows, no more “it was definitely in”, no more someone storming off. Film on your phone, the ref checks the play in slow motion from both ends, and the truth comes out on the pitch.</p>
+        <p class="lead">Like the VAR in professional football, but for your matches with friends. Film with your phones, the referee checks the play in slow motion from both sides, and the argument is over.</p>
         <div class="big-buttons">
-          <button class="btn primary xl" data-go="s-create">🧑‍⚖️ Start a match<small>I&#x27;m the ref</small></button>
+          <button class="btn primary xl" data-go="s-create">🧑‍⚖️ Start a match<small>I&#x27;m the referee</small></button>
           <button class="btn xl" data-go="s-join">📲 Join a match<small>I&#x27;m a team&#x27;s camera operator</small></button>
         </div>
         <button class="btn ghost install" id="btn-install" hidden>⬇️ Install the BAR System on this phone</button>
-        <p class="hand-note">↑ works with the phones you&#x27;ve already got</p>
+        <p class="hand-note">↑ works with the phones you already have</p>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="stamp">FREE</div>
@@ -128,26 +131,26 @@
             <ellipse cx="342" cy="150" rx="30" ry="22" stroke="#e04a3a" stroke-width="4"/>
           </g>
           <text x="300" y="262" font-family="Permanent Marker, cursive" font-size="24" fill="#e04a3a" transform="rotate(-8 300 262)">offside?</text>
-          <text x="40" y="52" font-family="Permanent Marker, cursive" font-size="20" fill="#f5b82e" transform="rotate(-4 40 52)">gaffer&#x27;s plan</text>
+          <text x="40" y="52" font-family="Permanent Marker, cursive" font-size="20" fill="#f5b82e" transform="rotate(-4 40 52)">coach&#x27;s plan</text>
         </svg>
         <svg class="hero-logo"><use href="#logo"/></svg>
       </div>
     </div>
 
-    <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>PLAY ON!</span><span>NOT A CHANCE, MATE</span><span>YOUR ROUND, PAL</span><span>WE WANT THE BAR!</span><span>IT WAS IN (IT WASN&#x27;T)</span><span>LET THE REPLAY DECIDE</span><span>THE GAFFER WAS RIGHT</span><span>SLOW-MO, GRANNY SPEED</span><span>PLAY ON!</span><span>NOT A CHANCE, MATE</span><span>YOUR ROUND, PAL</span><span>WE WANT THE BAR!</span><span>IT WAS IN (IT WASN&#x27;T)</span><span>LET THE REPLAY DECIDE</span><span>THE GAFFER WAS RIGHT</span><span>SLOW-MO, GRANNY SPEED</span></div></div>
+    <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>PLAY ON!</span><span>NO WAY!</span><span>WE WANT THE BAR!</span><span>THE REPLAY DECIDES</span><span>WAS IT IN? NO!</span><span>THE COACH WAS RIGHT</span><span>SLOW MOTION TIME</span><span>LOSER BUYS THE DRINKS</span><span>PLAY ON!</span><span>NO WAY!</span><span>WE WANT THE BAR!</span><span>THE REPLAY DECIDES</span><span>WAS IT IN? NO!</span><span>THE COACH WAS RIGHT</span><span>SLOW MOTION TIME</span><span>LOSER BUYS THE DRINKS</span></div></div>
 
     <section class="menu-board">
       <div class="menu-head">
-        <h2>Today at the BAR</h2>
-        <p class="hand">Everything £0 · on the house</p>
+        <h2>The BAR menu</h2>
+        <p class="hand">Everything free · on the house</p>
       </div>
       <ul class="menu-list">
-        <li><span class="mi-ico">📹</span><div class="mi-body"><div class="mi-row"><b>Double camera</b><i></i><span class="price">£0</span></div><p>One operator films from each end. Two angles, zero excuses.</p></div></li>
-        <li><span class="mi-ico">🍺</span><div class="mi-body"><div class="mi-row"><b>Three pints per team</b><i></i><span class="price">£0</span></div><p>Challenges like tennis. Get it wrong, lose a pint and buy the round.</p></div></li>
-        <li><span class="mi-ico">🐢</span><div class="mi-body"><div class="mi-row"><b>House slow-mo</b><i></i><span class="price">£0</span></div><p>The last 2 minutes, frame by frame, in sync.</p></div></li>
-        <li><span class="mi-ico">🎙️</span><div class="mi-body"><div class="mi-row"><b>Live chat &amp; voice</b><i></i><span class="price">£0</span></div><p>The ref talks to the operators instantly. Hold to talk.</p></div></li>
-        <li><span class="mi-ico">🟥</span><div class="mi-body"><div class="mi-row"><b>Cheat-proof</b><i></i><span class="price">£0</span></div><p>If your operator didn&#x27;t film it, your team gets sanctioned. Reviews can&#x27;t be deleted.</p></div></li>
-        <li><span class="mi-ico">📱</span><div class="mi-body"><div class="mi-row"><b>No sign-up</b><i></i><span class="price">£0</span></div><p>Android, iPhone, tablet or laptop. Open the link and play.</p></div></li>
+        <li><span class="mi-ico">📹</span><div class="mi-body"><div class="mi-row"><b>Double camera</b><i></i><span class="price">FREE</span></div><p>One operator films from each end. Two angles, zero excuses.</p></div></li>
+        <li><span class="mi-ico">🍺</span><div class="mi-body"><div class="mi-row"><b>Two pints per team</b><i></i><span class="price">FREE</span></div><p>Challenges like in tennis. Wrong call? You lose one and buy the drinks.</p></div></li>
+        <li><span class="mi-ico">🐢</span><div class="mi-body"><div class="mi-row"><b>House slow-mo</b><i></i><span class="price">FREE</span></div><p>The last 2 minutes, frame by frame, in sync.</p></div></li>
+        <li><span class="mi-ico">🎙️</span><div class="mi-body"><div class="mi-row"><b>Live chat &amp; voice</b><i></i><span class="price">FREE</span></div><p>The referee talks to the operators instantly. Hold to talk.</p></div></li>
+        <li><span class="mi-ico">🟥</span><div class="mi-body"><div class="mi-row"><b>Cheat-proof</b><i></i><span class="price">FREE</span></div><p>If your operator didn&#x27;t film it, your team gets sanctioned. Reviews can&#x27;t be deleted.</p></div></li>
+        <li><span class="mi-ico">📱</span><div class="mi-body"><div class="mi-row"><b>No sign-up</b><i></i><span class="price">FREE</span></div><p>Android, iPhone, tablet or laptop. Open the link and play.</p></div></li>
       </ul>
     </section>
 
@@ -157,19 +160,19 @@
       <section class="rules-note">
         <div class="tape"></div>
         <h2>BAR Rules</h2>
-        <p class="pin">pinned to the changing room door</p>
+        <p class="pin">pinned to the dressing room door</p>
         <ol>
-          <li>1 ref and 1 camera operator per team. Not one more.</li><li>The gaffer calls the BAR from their operator&#x27;s phone. 3 challenges a match.</li><li>Right call: keep your pint. Wrong call: lose it.</li>
-          <li>The ref can review on their own whenever they like.</li><li>If your operator missed the play: sanction, no more challenges.</li><li>The BAR&#x27;s word is final. Argue about it in the pub.</li>
+          <li>1 referee and 1 camera operator per team. Not one more.</li><li>The coach calls the BAR from their operator&#x27;s phone. 2 challenges a match.</li><li>Right call: keep your pint. Wrong call: lose it.</li>
+          <li>The referee can review on their own whenever they like.</li><li>If your operator missed the play: sanction, no more challenges.</li><li>The BAR has the final word. Discuss it after the match.</li>
         </ol>
       </section>
       <section class="how">
         <h2>How it works</h2>
         <ol class="steps">
-          <li><span class="num">1</span><div><b>Start the match</b><p>The ref starts a match and shares the code or QR.</p></div></li>
+          <li><span class="num">1</span><div><b>Start the match</b><p>The referee starts a match and shares the code or QR.</p></div></li>
           <li><span class="num">2</span><div><b>Set up the cameras</b><p>Each team picks 1 operator to film from their end of the pitch.</p></div></li>
-          <li><span class="num">3</span><div><b>We want the BAR!</b><p>The gaffer challenges from their operator&#x27;s phone, or the ref reviews on their own.</p></div></li>
-          <li><span class="num">4</span><div><b>Let the replay decide</b><p>The ref watches both angles in slow motion and decides: decision stands or overturned.</p></div></li>
+          <li><span class="num">3</span><div><b>We want the BAR!</b><p>The coach challenges from their operator&#x27;s phone, or the referee reviews on their own.</p></div></li>
+          <li><span class="num">4</span><div><b>Let the replay decide</b><p>The referee watches both angles in slow motion and decides: decision stands or overturned.</p></div></li>
         </ol>
       </section>
     </div>
@@ -177,21 +180,21 @@
     <section class="faq-wrap">
       <h2>FAQ</h2>
       <details class="faq"><summary>Is it really free?</summary><p>Yes. No fees, no sign-up. It&#x27;s kept alive by a few ads. You only use your phones&#x27; data or Wi-Fi.</p></details>
-      <details class="faq"><summary>What do I need?</summary><p>The ref&#x27;s phone (or a tablet) and one phone per team to film. A tripod or something to prop it on, and a power bank, help.</p></details>
-      <details class="faq"><summary>Can I use it for a league or tournament?</summary><p>Perfect for five-a-side leagues, work tournaments, schools and challenges. It&#x27;s not an official system of any football association.</p></details>
+      <details class="faq"><summary>What do I need?</summary><p>The referee&#x27;s phone (or a tablet) and one phone per team to film. A tripod or something to prop it on, and a power bank, help.</p></details>
+      <details class="faq"><summary>Can I use it for a league or tournament?</summary><p>Perfect for friendly matches, local leagues, company and school tournaments. It is not an official system of any football association.</p></details>
       <details class="faq"><summary>What if the operator didn&#x27;t film it?</summary><p>Their team is sanctioned: no more challenges for the rest of the match. So nobody “forgets” to film that one play.</p></details>
     </section>
 
     <div class="cta-end">
-      <button class="btn primary xl" data-go="s-create">🧑‍⚖️ Start a match<small>I&#x27;m the ref</small></button>
+      <button class="btn primary xl" data-go="s-create">🧑‍⚖️ Start a match<small>I&#x27;m the referee</small></button>
     </div>
 
     <div class="ad-slot" data-slot="landing2"></div>
     <footer class="foot">
       <svg class="foot-logo"><use href="#logo"/></svg>
-      <p>Made for Tuesday five-a-side, Sunday league and every kickabout in between.</p>
+      <p>Made for friendly football, everywhere in the world.</p>
       <p><a href="../privacidad.html#english">Privacy</a></p>
-      <p class="lang-links"><a href="../" hreflang="es" data-set-lang="es">Español</a> · <a href="../en/" hreflang="en-GB" data-set-lang="en">English (UK)</a> · <a href="../us/" hreflang="en-US" data-set-lang="us">English (US)</a></p>
+      <p class="lang-links"><a href="../" hreflang="es" data-set-lang="es">Español</a> · <a href="../en/" hreflang="en" data-set-lang="en">English</a> · <a href="../uk/" hreflang="en-GB" data-set-lang="uk">English (UK)</a> · <a href="../us/" hreflang="en-US" data-set-lang="us">English (US)</a></p>
     </footer>
   </section>
 
@@ -199,13 +202,13 @@
   <section id="s-create" class="screen" hidden>
     <h2 class="screen-title">New match</h2>
     <form id="f-create" class="card form">
-      <label>Your name (ref)<input name="name" required maxlength="24" placeholder="Big Dave"></label>
+      <label>Your name (referee)<input name="name" required maxlength="24" placeholder="Alex"></label>
       <div class="row2">
-        <label>Team A<input name="a" required maxlength="20" value="The Lads"></label>
-        <label>Team B<input name="b" required maxlength="20" value="Old Boys"></label>
+        <label>Team A<input name="a" required maxlength="20" value="Blue Team"></label>
+        <label>Team B<input name="b" required maxlength="20" value="Red Team"></label>
       </div>
       <div class="row2">
-        <label>Challenges per team<input name="max" type="number" min="1" max="10" value="3"></label>
+        <label>Challenges per team<input name="max" type="number" min="1" max="10" value="2"></label>
         <label>Camera memory
           <select name="buffer">
             <option value="60">1 minute</option>
@@ -225,7 +228,7 @@
     <h2 class="screen-title">Join</h2>
     <form id="f-join" class="card form">
       <label>Match code<input name="code" required maxlength="5" autocapitalize="characters" placeholder="ABCDE" class="code-input"></label>
-      <label>Your name<input name="name" required maxlength="24" placeholder="Gaz"></label>
+      <label>Your name<input name="name" required maxlength="24" placeholder="Sam"></label>
       <button class="btn primary" type="submit">Join</button>
       <button class="btn ghost" type="button" data-go="s-home">Back</button>
     </form>
@@ -235,7 +238,7 @@
   <!-- ============================ LADO ============================ -->
   <section id="s-role" class="screen" hidden>
     <h2 class="screen-title">Which team are you filming for?</h2>
-    <p class="muted">Only 1 camera operator per side. You film from the touchline, and the gaffer calls the BAR from your phone.</p>
+    <p class="muted">Only 1 camera operator per side. You film from the sideline, and the coach calls the BAR from your phone.</p>
     <div class="card form">
       <label>Phone camera
         <select id="cam-facing">
@@ -265,8 +268,8 @@
           <option value="120">2 min</option>
         </select>
       </label>
-      <button class="btn primary xl challenge" id="btn-challenge">🍺 WE WANT THE BAR!<small>the gaffer&#x27;s call · wrong call costs a challenge</small></button>
-      <button class="btn" id="btn-suggest">🤔 Tell the ref there&#x27;s a doubt</button>
+      <button class="btn primary xl challenge" id="btn-challenge">🍺 WE WANT THE BAR!<small>the coach&#x27;s call · wrong call costs a challenge</small></button>
+      <button class="btn" id="btn-suggest">🤔 Tell the referee there&#x27;s a doubt</button>
       <div id="cam-msg" class="muted">Keep the phone still, landscape, screen on. If you miss the play, your team gets sanctioned.</div>
       <div class="muted small">Clips sent: <b id="cam-sent">0</b></div>
     </div>
@@ -297,7 +300,7 @@
           <option value="120">2 min</option>
         </select>
       </label>
-      <button class="btn primary" id="btn-ref-review">🎬 Review play (ref&#x27;s call)</button>
+      <button class="btn primary" id="btn-ref-review">🎬 Review play (referee&#x27;s call)</button>
       <button class="btn ghost small" id="btn-reset">🔁 Reset challenges (2nd half · sanctions stay)</button>
     </div>
 

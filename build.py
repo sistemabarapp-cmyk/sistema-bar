@@ -9,7 +9,8 @@ I18N = json.loads(raw[raw.index('{'):raw.rstrip().rstrip(';').rindex('}') + 1])
 
 PAGES = {
     'es': dict(htmlLang='es', out='index.html', root='./', url='https://sistemabar.com.ar/', og="og.jpg", privAnchor='', langPath='', otherHref='en/', otherLang='en'),
-    'en': dict(htmlLang='en-GB', out='en/index.html', root='../', url='https://sistemabar.com.ar/en/', og="og-en.jpg", privAnchor='#english', langPath='en/', otherHref='../', otherLang='es'),
+    'en': dict(htmlLang='en', out='en/index.html', root='../', url='https://sistemabar.com.ar/en/', og="og-en.jpg", privAnchor='#english', langPath='en/', otherHref='../', otherLang='es'),
+    'uk': dict(htmlLang='en-GB', out='uk/index.html', root='../', url='https://sistemabar.com.ar/uk/', og="og-uk.jpg", privAnchor='#english', langPath='uk/', otherHref='../', otherLang='es'),
     'us': dict(htmlLang='en-US', out='us/index.html', root='../', url='https://sistemabar.com.ar/us/', og="og-us.jpg", privAnchor='#english', langPath='us/', otherHref='../', otherLang='es'),
 }
 for lang, cfg in PAGES.items():

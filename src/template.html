@@ -11,16 +11,18 @@
   if (/bot|crawl|spider|slurp|google|bing|yandex|duckduck|facebook|whatsapp|twitter|telegram|lighthouse/i.test(navigator.userAgent)) return;
   var want = null;
   try { want = localStorage.getItem('bar-lang'); } catch (e) {}
-  if (want !== 'es' && want !== 'en' && want !== 'us') {
+  if (want !== 'es' && want !== 'en' && want !== 'uk' && want !== 'us') {
     want = null;
     var langs = navigator.languages || [navigator.language || 'es'];
     for (var i = 0; i < langs.length && !want; i++) {
       var l = String(langs[i]).toLowerCase();
       if (/^(es|pt|it|gl|ca)/.test(l)) want = 'es';
       else if (/^en-(us|ca|ph)/.test(l)) want = 'us';
-      else if (/^en/.test(l)) want = 'en';
+      else if (/^en-(gb|uk|ie|au|nz)/.test(l)) want = 'uk';
+      else if (/^en-/.test(l)) want = 'en';
+      else if (/^en$/.test(l)) { try { want = /^America\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? 'us' : (/^Europe\/(London|Dublin)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? 'uk' : 'en'); } catch (e) { want = 'en'; } }
     }
-    if (!want) { try { want = /^America\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? 'us' : 'en'; } catch (e) { want = 'en'; } }
+    want = want || 'en';
   }
   if (want !== here) location.replace(root + (want === 'es' ? '' : want + '/') + location.search + location.hash);
 })();
@@ -30,10 +32,10 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="{{url}}">
 <link rel="alternate" hreflang="es" href="https://sistemabar.com.ar/">
-<link rel="alternate" hreflang="en-GB" href="https://sistemabar.com.ar/en/">
+<link rel="alternate" hreflang="en" href="https://sistemabar.com.ar/en/">
+<link rel="alternate" hreflang="en-GB" href="https://sistemabar.com.ar/uk/">
 <link rel="alternate" hreflang="en-US" href="https://sistemabar.com.ar/us/">
-<link rel="alternate" hreflang="en" href="https://sistemabar.com.ar/us/">
-<link rel="alternate" hreflang="x-default" href="https://sistemabar.com.ar/us/">
+<link rel="alternate" hreflang="x-default" href="https://sistemabar.com.ar/en/">
 <meta name="theme-color" content="#1b1f1c">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="{{meta.locale}}">
@@ -104,6 +106,7 @@
     <div class="hero">
       <div class="hero-copy">
         <div class="kicker">{{hero.kicker}}</div>
+        <p class="what">{{hero.what}}</p>
         <h1><span class="h1a">{{hero.h1a}}</span> <span class="hl">{{hero.h1b}}</span> <span class="h1c">{{hero.h1c}}</span></h1>
         <p class="lead">{{hero.sub}}</p>
         <div class="big-buttons">
@@ -191,7 +194,7 @@
       <svg class="foot-logo"><use href="#logo"/></svg>
       <p>{{footer.line}}</p>
       <p><a href="{{root}}privacidad.html{{privAnchor}}">{{footer.privacy}}</a></p>
-      <p class="lang-links"><a href="{{root}}" hreflang="es" data-set-lang="es">{{lang.es}}</a> · <a href="{{root}}en/" hreflang="en-GB" data-set-lang="en">{{lang.uk}}</a> · <a href="{{root}}us/" hreflang="en-US" data-set-lang="us">{{lang.us}}</a></p>
+      <p class="lang-links"><a href="{{root}}" hreflang="es" data-set-lang="es">{{lang.es}}</a> · <a href="{{root}}en/" hreflang="en" data-set-lang="en">{{lang.en}}</a> · <a href="{{root}}uk/" hreflang="en-GB" data-set-lang="uk">{{lang.uk}}</a> · <a href="{{root}}us/" hreflang="en-US" data-set-lang="us">{{lang.us}}</a></p>
     </footer>
   </section>
 
@@ -205,7 +208,7 @@
         <label>{{create.teamB}}<input name="b" required maxlength="20" value="{{create.teamBVal}}"></label>
       </div>
       <div class="row2">
-        <label>{{create.max}}<input name="max" type="number" min="1" max="10" value="3"></label>
+        <label>{{create.max}}<input name="max" type="number" min="1" max="10" value="2"></label>
         <label>{{create.buffer}}
           <select name="buffer">
             <option value="60">{{create.b60}}</option>

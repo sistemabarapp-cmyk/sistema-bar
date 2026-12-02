@@ -23,9 +23,9 @@ const FRAME_MS = 1000 / 30;
 const STALE_MS = 15000;
 
 /* -------------------------------- Idioma ------------------------------- */
-const LANG = document.body.dataset.dict || 'es';          // 'es' | 'en' (UK) | 'us' (EE.UU.)
+const LANG = document.body.dataset.dict || 'es';          // 'es' | 'en' (internacional) | 'uk' | 'us'
 const DICT = (window.I18N && (window.I18N[LANG] || window.I18N.es)) || {};
-const LOCALE = { es: 'es-AR', en: 'en-GB', us: 'en-US' }[LANG] || 'es-AR';
+const LOCALE = { es: 'es-AR', en: 'en', uk: 'en-GB', us: 'en-US' }[LANG] || 'es-AR';
 function t(key, p) {
   let s = DICT[key];
   if (s == null) s = window.I18N?.es?.[key] ?? key;
@@ -143,7 +143,7 @@ function onPeerError(e) {
 
 /* --------------------------- Crear / unirse ---------------------------- */
 async function createMatch(fd) {
-  const max = Math.max(1, Math.min(10, parseInt(fd.get('max'), 10) || 3));
+  const max = Math.max(1, Math.min(10, parseInt(fd.get('max'), 10) || 2));
   S.isHub = true; S.role = 'arbitro'; S.name = fd.get('name').trim();
   S.game = {
     teams: [
@@ -935,8 +935,8 @@ $('#mic-open').onchange = e => setMic(e.target.checked);
 function englishFlavor() {
   const langs = (navigator.languages || [navigator.language || '']).map(x => String(x).toLowerCase());
   if (langs.some(l => /^en-(us|ca|ph)/.test(l))) return 'us';
-  if (langs.some(l => /^en/.test(l))) return 'en';
-  try { return /^America\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? 'us' : 'en'; } catch { return 'en'; }
+  if (langs.some(l => /^en-(gb|uk|ie|au|nz)/.test(l))) return 'uk';
+  return 'en';
 }
 function goLang(target, e) {
   e.preventDefault();

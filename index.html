@@ -11,16 +11,18 @@
   if (/bot|crawl|spider|slurp|google|bing|yandex|duckduck|facebook|whatsapp|twitter|telegram|lighthouse/i.test(navigator.userAgent)) return;
   var want = null;
   try { want = localStorage.getItem('bar-lang'); } catch (e) {}
-  if (want !== 'es' && want !== 'en' && want !== 'us') {
+  if (want !== 'es' && want !== 'en' && want !== 'uk' && want !== 'us') {
     want = null;
     var langs = navigator.languages || [navigator.language || 'es'];
     for (var i = 0; i < langs.length && !want; i++) {
       var l = String(langs[i]).toLowerCase();
       if (/^(es|pt|it|gl|ca)/.test(l)) want = 'es';
       else if (/^en-(us|ca|ph)/.test(l)) want = 'us';
-      else if (/^en/.test(l)) want = 'en';
+      else if (/^en-(gb|uk|ie|au|nz)/.test(l)) want = 'uk';
+      else if (/^en-/.test(l)) want = 'en';
+      else if (/^en$/.test(l)) { try { want = /^America\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? 'us' : (/^Europe\/(London|Dublin)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? 'uk' : 'en'); } catch (e) { want = 'en'; } }
     }
-    if (!want) { try { want = /^America\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? 'us' : 'en'; } catch (e) { want = 'en'; } }
+    want = want || 'en';
   }
   if (want !== here) location.replace(root + (want === 'es' ? '' : want + '/') + location.search + location.hash);
 })();
@@ -30,10 +32,10 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sistemabar.com.ar/">
 <link rel="alternate" hreflang="es" href="https://sistemabar.com.ar/">
-<link rel="alternate" hreflang="en-GB" href="https://sistemabar.com.ar/en/">
+<link rel="alternate" hreflang="en" href="https://sistemabar.com.ar/en/">
+<link rel="alternate" hreflang="en-GB" href="https://sistemabar.com.ar/uk/">
 <link rel="alternate" hreflang="en-US" href="https://sistemabar.com.ar/us/">
-<link rel="alternate" hreflang="en" href="https://sistemabar.com.ar/us/">
-<link rel="alternate" hreflang="x-default" href="https://sistemabar.com.ar/us/">
+<link rel="alternate" hreflang="x-default" href="https://sistemabar.com.ar/en/">
 <meta name="theme-color" content="#1b1f1c">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
@@ -60,7 +62,7 @@
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"¿SISTEMA BAR es gratis?","acceptedAnswer":{"@type":"Answer","text":"Sí. Es 100% gratis y sin suscripciones: se mantiene con publicidad. Solo necesitás celulares con internet."}},
 {"@type":"Question","name":"¿Qué necesito para usar el VAR casero?","acceptedAnswer":{"@type":"Answer","text":"Un celular para el árbitro (o una tablet) y un celular por equipo para filmar desde afuera de la cancha."}},
-{"@type":"Question","name":"¿Cuántas veces se puede pedir el BAR?","acceptedAnswer":{"@type":"Answer","text":"Como en el tenis: cada equipo tiene 3 reclamos por partido. Si reclamás y no tenías razón, perdés uno. Si acertás, lo conservás."}},
+{"@type":"Question","name":"¿Cuántas veces se puede pedir el BAR?","acceptedAnswer":{"@type":"Answer","text":"Como en el tenis: cada equipo tiene 2 reclamos por partido. Si reclamás y no tenías razón, perdés uno. Si acertás, lo conservás."}},
 {"@type":"Question","name":"¿Hay que instalar una app?","acceptedAnswer":{"@type":"Answer","text":"No es obligatorio: funciona desde el navegador. Si querés, la instalás en la pantalla de inicio con un toque."}}]}
 </script>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -103,7 +105,8 @@
   <section id="s-home" class="screen">
     <div class="hero">
       <div class="hero-copy">
-        <div class="kicker">El VAR de potrero · 100% gratis</div>
+        <div class="kicker">El VAR para partidos entre amigos · 100% gratis</div>
+        <p class="what">SISTEMA BAR = un sistema VAR para partidos de fútbol entre amigos.</p>
         <h1><span class="h1a">¿Te desafiaron a un partido de fútbol?</span> <span class="hl">Hacela completa</span> <span class="h1c">y poné gratis el SISTEMA BAR.</span></h1>
         <p class="lead">Se terminaron las discusiones de 20 minutos, los “estaba adentro” y los que se van ofendidos. Filmás con el celu, el árbitro revisa la jugada en cámara lenta desde los dos lados, y la verdad sale a la cancha.</p>
         <div class="big-buttons">
@@ -143,7 +146,7 @@
       </div>
       <ul class="menu-list">
         <li><span class="mi-ico">📹</span><div class="mi-body"><div class="mi-row"><b>Doble cámara</b><i></i><span class="price">$0</span></div><p>Un encargado filma de cada lado. Dos ángulos, cero excusas.</p></div></li>
-        <li><span class="mi-ico">🍺</span><div class="mi-body"><div class="mi-row"><b>Tres pintas por equipo</b><i></i><span class="price">$0</span></div><p>Reclamos como en el tenis. Si fallás, perdés la pinta y pagás la ronda.</p></div></li>
+        <li><span class="mi-ico">🍺</span><div class="mi-body"><div class="mi-row"><b>Dos pintas por equipo</b><i></i><span class="price">$0</span></div><p>Reclamos como en el tenis. Si fallás, perdés la pinta y pagás la ronda.</p></div></li>
         <li><span class="mi-ico">🐢</span><div class="mi-body"><div class="mi-row"><b>Cámara lenta de la casa</b><i></i><span class="price">$0</span></div><p>Los últimos 2 minutos, cuadro por cuadro y sincronizados.</p></div></li>
         <li><span class="mi-ico">🎙️</span><div class="mi-body"><div class="mi-row"><b>Chat y audio en vivo</b><i></i><span class="price">$0</span></div><p>El árbitro habla con los encargados al toque. Mantené y hablá.</p></div></li>
         <li><span class="mi-ico">🟥</span><div class="mi-body"><div class="mi-row"><b>Anti-trampa</b><i></i><span class="price">$0</span></div><p>Si tu encargado no grabó, tu equipo queda sancionado. Las jugadas no se borran.</p></div></li>
@@ -159,7 +162,7 @@
         <h2>Reglamento del BAR</h2>
         <p class="pin">pegado en la puerta del vestuario</p>
         <ol>
-          <li>1 árbitro y 1 encargado de cámara por equipo. Ni uno más.</li><li>El DT pide BAR desde el celu de su encargado. 3 reclamos por partido.</li><li>Reclamo acertado: conservás la pinta. Reclamo errado: la perdés.</li>
+          <li>1 árbitro y 1 encargado de cámara por equipo. Ni uno más.</li><li>El DT pide BAR desde el celu de su encargado. 2 reclamos por partido.</li><li>Reclamo acertado: conservás la pinta. Reclamo errado: la perdés.</li>
           <li>El árbitro puede revisar de oficio cuando quiera.</li><li>Si tu encargado no grabó la jugada: sanción y chau reclamos.</li><li>Lo que dice el BAR no se discute. Se discute en el tercer tiempo.</li>
         </ol>
       </section>
@@ -191,7 +194,7 @@
       <svg class="foot-logo"><use href="#logo"/></svg>
       <p>Hecho para el fútbol de los jueves, los viernes y cuando se arme.</p>
       <p><a href="./privacidad.html">Privacidad</a></p>
-      <p class="lang-links"><a href="./" hreflang="es" data-set-lang="es">Español</a> · <a href="./en/" hreflang="en-GB" data-set-lang="en">English (UK)</a> · <a href="./us/" hreflang="en-US" data-set-lang="us">English (US)</a></p>
+      <p class="lang-links"><a href="./" hreflang="es" data-set-lang="es">Español</a> · <a href="./en/" hreflang="en" data-set-lang="en">English</a> · <a href="./uk/" hreflang="en-GB" data-set-lang="uk">English (UK)</a> · <a href="./us/" hreflang="en-US" data-set-lang="us">English (US)</a></p>
     </footer>
   </section>
 
@@ -205,7 +208,7 @@
         <label>Equipo B<input name="b" required maxlength="20" value="Los Veteranos"></label>
       </div>
       <div class="row2">
-        <label>Reclamos por equipo<input name="max" type="number" min="1" max="10" value="3"></label>
+        <label>Reclamos por equipo<input name="max" type="number" min="1" max="10" value="2"></label>
         <label>Memoria de cada cámara
           <select name="buffer">
             <option value="60">1 minuto</option>

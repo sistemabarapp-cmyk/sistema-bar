@@ -11,16 +11,18 @@
   if (/bot|crawl|spider|slurp|google|bing|yandex|duckduck|facebook|whatsapp|twitter|telegram|lighthouse/i.test(navigator.userAgent)) return;
   var want = null;
   try { want = localStorage.getItem('bar-lang'); } catch (e) {}
-  if (want !== 'es' && want !== 'en' && want !== 'us') {
+  if (want !== 'es' && want !== 'en' && want !== 'uk' && want !== 'us') {
     want = null;
     var langs = navigator.languages || [navigator.language || 'es'];
     for (var i = 0; i < langs.length && !want; i++) {
       var l = String(langs[i]).toLowerCase();
       if (/^(es|pt|it|gl|ca)/.test(l)) want = 'es';
       else if (/^en-(us|ca|ph)/.test(l)) want = 'us';
-      else if (/^en/.test(l)) want = 'en';
+      else if (/^en-(gb|uk|ie|au|nz)/.test(l)) want = 'uk';
+      else if (/^en-/.test(l)) want = 'en';
+      else if (/^en$/.test(l)) { try { want = /^America\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? 'us' : (/^Europe\/(London|Dublin)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? 'uk' : 'en'); } catch (e) { want = 'en'; } }
     }
-    if (!want) { try { want = /^America\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? 'us' : 'en'; } catch (e) { want = 'en'; } }
+    want = want || 'en';
   }
   if (want !== here) location.replace(root + (want === 'es' ? '' : want + '/') + location.search + location.hash);
 })();
@@ -30,10 +32,10 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sistemabar.com.ar/us/">
 <link rel="alternate" hreflang="es" href="https://sistemabar.com.ar/">
-<link rel="alternate" hreflang="en-GB" href="https://sistemabar.com.ar/en/">
+<link rel="alternate" hreflang="en" href="https://sistemabar.com.ar/en/">
+<link rel="alternate" hreflang="en-GB" href="https://sistemabar.com.ar/uk/">
 <link rel="alternate" hreflang="en-US" href="https://sistemabar.com.ar/us/">
-<link rel="alternate" hreflang="en" href="https://sistemabar.com.ar/us/">
-<link rel="alternate" hreflang="x-default" href="https://sistemabar.com.ar/us/">
+<link rel="alternate" hreflang="x-default" href="https://sistemabar.com.ar/en/">
 <meta name="theme-color" content="#1b1f1c">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
@@ -60,7 +62,7 @@
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Is the BAR System free?","acceptedAnswer":{"@type":"Answer","text":"Yes. 100% free, no subscription: it's supported by ads. All you need is phones with internet."}},
 {"@type":"Question","name":"What do I need for homemade VAR?","acceptedAnswer":{"@type":"Answer","text":"One phone (or tablet) for the ref and one phone per team to film from the sideline."}},
-{"@type":"Question","name":"How many times can you call the BAR?","acceptedAnswer":{"@type":"Answer","text":"Like tennis challenges: each team gets 3 per game. Get it wrong and you lose one. Get it right and you keep it."}},
+{"@type":"Question","name":"How many times can you call the BAR?","acceptedAnswer":{"@type":"Answer","text":"Like tennis challenges: each team gets 2 per game. Get it wrong and you lose one. Get it right and you keep it."}},
 {"@type":"Question","name":"Do I have to install an app?","acceptedAnswer":{"@type":"Answer","text":"No: it runs in the browser. If you like, add it to your home screen in one tap."}}]}
 </script>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -103,7 +105,8 @@
   <section id="s-home" class="screen">
     <div class="hero">
       <div class="hero-copy">
-        <div class="kicker">Grassroots VAR · 100% free</div>
+        <div class="kicker">VAR for friendly games · 100% free</div>
+        <p class="what">BAR System = a VAR system for soccer games with friends.</p>
         <h1><span class="h1a">Been challenged to a game?</span> <span class="hl">Go all in</span> <span class="h1c">and bring the BAR System — for free.</span></h1>
         <p class="lead">No more twenty-minute arguments, no more “it was totally in”, no more someone storming off. Film on your phone, the ref checks the play in slow motion from both ends, and the truth comes out on the field.</p>
         <div class="big-buttons">
@@ -143,7 +146,7 @@
       </div>
       <ul class="menu-list">
         <li><span class="mi-ico">📹</span><div class="mi-body"><div class="mi-row"><b>Double camera</b><i></i><span class="price">$0</span></div><p>One operator films from each end. Two angles, zero excuses.</p></div></li>
-        <li><span class="mi-ico">🍺</span><div class="mi-body"><div class="mi-row"><b>Three pints per team</b><i></i><span class="price">$0</span></div><p>Challenges like tennis. Get it wrong, lose a pint and buy the next round.</p></div></li>
+        <li><span class="mi-ico">🍺</span><div class="mi-body"><div class="mi-row"><b>Two pints per team</b><i></i><span class="price">$0</span></div><p>Challenges like tennis. Get it wrong, lose a pint and buy the next round.</p></div></li>
         <li><span class="mi-ico">🐢</span><div class="mi-body"><div class="mi-row"><b>House slow-mo</b><i></i><span class="price">$0</span></div><p>The last 2 minutes, frame by frame, in sync.</p></div></li>
         <li><span class="mi-ico">🎙️</span><div class="mi-body"><div class="mi-row"><b>Live chat &amp; voice</b><i></i><span class="price">$0</span></div><p>The ref talks to the operators instantly. Hold to talk.</p></div></li>
         <li><span class="mi-ico">🟥</span><div class="mi-body"><div class="mi-row"><b>Cheat-proof</b><i></i><span class="price">$0</span></div><p>If your operator didn&#x27;t film it, your team gets sanctioned. Reviews can&#x27;t be deleted.</p></div></li>
@@ -159,7 +162,7 @@
         <h2>BAR Rules</h2>
         <p class="pin">pinned to the locker room door</p>
         <ol>
-          <li>1 ref and 1 camera operator per team. Not one more.</li><li>The coach calls the BAR from their operator&#x27;s phone. 3 challenges a game.</li><li>Right call: keep your pint. Wrong call: lose it.</li>
+          <li>1 ref and 1 camera operator per team. Not one more.</li><li>The coach calls the BAR from their operator&#x27;s phone. 2 challenges a game.</li><li>Right call: keep your pint. Wrong call: lose it.</li>
           <li>The ref can review on their own whenever they like.</li><li>If your operator missed the play: sanction, no more challenges.</li><li>The BAR&#x27;s word is final. Argue about it at the bar.</li>
         </ol>
       </section>
@@ -191,7 +194,7 @@
       <svg class="foot-logo"><use href="#logo"/></svg>
       <p>Made for Tuesday pickup, Sunday rec league and every game in between.</p>
       <p><a href="../privacidad.html#english">Privacy</a></p>
-      <p class="lang-links"><a href="../" hreflang="es" data-set-lang="es">Español</a> · <a href="../en/" hreflang="en-GB" data-set-lang="en">English (UK)</a> · <a href="../us/" hreflang="en-US" data-set-lang="us">English (US)</a></p>
+      <p class="lang-links"><a href="../" hreflang="es" data-set-lang="es">Español</a> · <a href="../en/" hreflang="en" data-set-lang="en">English</a> · <a href="../uk/" hreflang="en-GB" data-set-lang="uk">English (UK)</a> · <a href="../us/" hreflang="en-US" data-set-lang="us">English (US)</a></p>
     </footer>
   </section>
 
@@ -205,7 +208,7 @@
         <label>Team B<input name="b" required maxlength="20" value="Old Timers"></label>
       </div>
       <div class="row2">
-        <label>Challenges per team<input name="max" type="number" min="1" max="10" value="3"></label>
+        <label>Challenges per team<input name="max" type="number" min="1" max="10" value="2"></label>
         <label>Camera memory
           <select name="buffer">
             <option value="60">1 minute</option>

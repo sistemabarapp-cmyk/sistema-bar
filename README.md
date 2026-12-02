@@ -17,7 +17,7 @@ El VAR casero y gratis para fútbol 5, 7 y 11 entre amigos, torneos internos y d
 | 📹 Encargado Equipo B | 1 persona, solo 1 | Lo mismo, del otro lado. |
 
 ### Reglas del BAR
-- **3 reclamos por equipo, como en el tenis** (configurable). Si el DT reclama y no tenía razón, pierde un reclamo. Si tenía razón, lo conserva.
+- **2 reclamos por equipo, como en el tenis** (configurable). Si el DT reclama y no tenía razón, pierde un reclamo. Si tenía razón, lo conserva.
 - **El árbitro puede revisar de oficio** cuando tenga una duda, y los encargados pueden avisarle que hay una duda.
 - **Cada cámara guarda los últimos 2 minutos** (configurable: 1, 2 o 3). Al revisar se manda el tramo elegido (15 s a 2 min).
 - **Sanción**: si el encargado de un equipo no grabó la jugada (se desconectó, apagó la pantalla, salió de la app o su cámara no tenía video), el equipo queda **sancionado y no puede pedir más BAR** en el partido. El sistema lo detecta solo y el árbitro también puede sancionar a mano si la jugada no se ve.
@@ -27,18 +27,20 @@ El VAR casero y gratis para fútbol 5, 7 y 11 entre amigos, torneos internos y d
 ### En la revisión
 Ángulos sincronizados, cámara lenta (0.1× a 1×), cuadro por cuadro, ±1 segundo, línea de tiempo y pantalla grande al tocar un ángulo.
 
-## Idiomas y países 🇦🇷 🇬🇧 🇺🇸
-| Página | Marca | Idioma |
-|---|---|---|
-| `/` | SISTEMA BAR | Español |
-| `/en/` | BAR System | Inglés británico (football, gaffer, £0) |
-| `/us/` | BAR System | Inglés de EE.UU. (soccer, coach, game, $0) |
+## Idiomas y países 🌍
+| Página | Para quién | Marca | Cómo habla |
+|---|---|---|---|
+| `/` | Mundo hispano (y portugués/italiano) | SISTEMA BAR | Español |
+| `/en/` | **Resto del mundo** (Holanda, China, Japón, Alemania, India…) | BAR System | Inglés internacional simple, sin modismos |
+| `/uk/` | Reino Unido, Irlanda, Australia, Nueva Zelanda | BAR System | Inglés británico (football, gaffer, £0) |
+| `/us/` | Estados Unidos y Canadá | BAR System | Inglés de EE.UU. (soccer, coach, game, $0) |
 
-- La primera vez, la página detecta el idioma y el país del celular y te lleva a la versión que corresponde. Español, portugués, italiano o catalán van a `/`; inglés de EE.UU. o Canadá a `/us/`; el resto del inglés a `/en/`. Si el idioma no se reconoce, la zona horaria decide (América → `/us/`, resto → `/en/`). Los buscadores no son redirigidos.
-- El botón **EN / ES** del encabezado cambia el idioma y lo recuerda. Al pie hay links a las tres versiones.
+- Todas las versiones arrancan con una línea que explica qué es: *“BAR System = a VAR system for football matches with friends”*.
+- La primera vez, la página detecta el idioma y la región del celular y te lleva a la versión que corresponde. Los buscadores no son redirigidos.
+- El botón **EN / ES** del encabezado cambia el idioma y lo recuerda. Al pie hay links a las cuatro versiones.
 - Cada versión tiene sus propios títulos, descripción, imagen para redes y `hreflang` para Google.
 - Dentro de un partido, cada celular ve todo en su idioma: entre celulares viajan claves, no textos.
-- **Para editar textos:** cambiá `i18n.js` (o la estructura en `src/template.html`) y corré `python3 build.py`, que genera `index.html`, `en/index.html` y `us/index.html`.
+- **Para editar textos:** cambiá `i18n.js` (o la estructura en `src/template.html`) y corré `python3 build.py`, que genera `index.html`, `en/index.html`, `uk/index.html` y `us/index.html`.
 - **Para sumar un idioma:** agregá un bloque en `i18n.js` y una entrada en `PAGES` de `build.py`.
 
 ## Diseño
