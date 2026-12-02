@@ -222,7 +222,7 @@ window.I18N = {
   "t.review": "Revisar",
   "t.suggested": "Le avisamos al árbitro",
   "t.banned": "{team} sancionado: {reason}.",
-  "t.noMatch": "No encontramos ese partido. Revisá el código.",
+  "t.noMatch": "No encontramos ese partido. Revisá el código y que el árbitro tenga SISTEMA BAR abierto en pantalla (sin bloquear el celu).",
   "t.server": "No pudimos conectarnos al servidor gratuito. Probá de nuevo.",
   "t.createFail": "No pudimos crear el partido. Probá de nuevo.",
   "t.noConn": "Sin conexión con el árbitro",
@@ -278,7 +278,10 @@ window.I18N = {
   "lang.uk": "English (UK)",
   "lang.es": "Español",
   "hero.what": "SISTEMA BAR = un sistema VAR para partidos de fútbol entre amigos.",
-  "lang.en": "English"
+  "lang.en": "English",
+  "t.searching": "Buscando el partido… Pedile al árbitro que tenga SISTEMA BAR abierto en pantalla.",
+  "status.searching": "Buscando partido…",
+  "t.refBack": "Partido recuperado. Las cámaras se vuelven a conectar solas."
  },
  "en": {
   "meta.title": "BAR System · Free VAR system for friendly football matches | Video review on your phone",
@@ -502,7 +505,7 @@ window.I18N = {
   "t.review": "Review",
   "t.suggested": "We told the referee",
   "t.banned": "{team} sanctioned: {reason}.",
-  "t.noMatch": "Couldn't find that match. Check the code.",
+  "t.noMatch": "Couldn't find that match. Check the code and make sure the referee has the BAR System open on screen (phone not locked).",
   "t.server": "Couldn't reach the free server. Try again.",
   "t.createFail": "Couldn't create the match. Try again.",
   "t.noConn": "No connection to the referee",
@@ -558,7 +561,10 @@ window.I18N = {
   "lang.uk": "English (UK)",
   "lang.es": "Español",
   "hero.what": "BAR System = a VAR system for football matches with friends.",
-  "lang.en": "English"
+  "lang.en": "English",
+  "t.searching": "Looking for the match… Ask the referee to keep the BAR System open on screen.",
+  "status.searching": "Looking for match…",
+  "t.refBack": "Match recovered. Cameras will reconnect automatically."
  },
  "uk": {
   "meta.title": "BAR System · Free VAR for five-a-side & Sunday league | Review the play on your phone",
@@ -782,7 +788,7 @@ window.I18N = {
   "t.review": "Review",
   "t.suggested": "We told the ref",
   "t.banned": "{team} sanctioned: {reason}.",
-  "t.noMatch": "Couldn't find that match. Check the code.",
+  "t.noMatch": "Couldn't find that match. Check the code and make sure the ref has the BAR System open on screen (phone not locked).",
   "t.server": "Couldn't reach the free server. Try again.",
   "t.createFail": "Couldn't create the match. Try again.",
   "t.noConn": "No connection to the ref",
@@ -838,7 +844,10 @@ window.I18N = {
   "lang.uk": "English (UK)",
   "lang.es": "Español",
   "hero.what": "BAR System = a VAR system for football matches with friends.",
-  "lang.en": "English"
+  "lang.en": "English",
+  "t.searching": "Looking for the match… Ask the ref to keep the BAR System open on screen.",
+  "status.searching": "Looking for match…",
+  "t.refBack": "Match recovered. Cameras will reconnect automatically."
  },
  "us": {
   "meta.title": "BAR System · Free VAR for pickup soccer & rec leagues | Review the play on your phone",
@@ -1062,7 +1071,7 @@ window.I18N = {
   "t.review": "Review",
   "t.suggested": "We told the ref",
   "t.banned": "{team} sanctioned: {reason}.",
-  "t.noMatch": "Couldn't find that game. Check the code.",
+  "t.noMatch": "Couldn't find that game. Check the code and make sure the referee has the BAR System open on screen (phone not locked).",
   "t.server": "Couldn't reach the free server. Try again.",
   "t.createFail": "Couldn't create the game. Try again.",
   "t.noConn": "No connection to the ref",
@@ -1118,6 +1127,9 @@ window.I18N = {
   "lang.uk": "English (UK)",
   "lang.es": "Español",
   "hero.what": "BAR System = a VAR system for soccer games with friends.",
-  "lang.en": "English"
+  "lang.en": "English",
+  "t.searching": "Looking for the game… Ask the referee to keep the BAR System open on screen.",
+  "status.searching": "Looking for game…",
+  "t.refBack": "Game recovered. Cameras will reconnect automatically."
  }
 };

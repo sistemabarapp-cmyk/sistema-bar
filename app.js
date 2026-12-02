@@ -126,17 +126,55 @@ function attachPeer() {
   p.on('connection', onIncomingConn);
   p.on('call', onIncomingCall);
   p.on('disconnected', () => {
+    if (S.peer !== p) return;
     setStatus(t('status.reconnecting'));
-    setTimeout(() => { if (!p.destroyed && p.disconnected) p.reconnect(); }, 1500);
+    setTimeout(() => { if (S.peer === p && !p.destroyed && p.disconnected) p.reconnect(); }, 1000);
   });
+  p.on('close', () => { if (S.peer === p && S.isHub) recoverHub(); });
   p.on('open', () => setStatus(t('status.match', { code: S.code }), true));
 }
+/* El árbitro salió de la app (WhatsApp, pantalla bloqueada…): al volver,
+   recuperamos el mismo código. Las cámaras se reconectan solas. */
+async function recoverHub() {
+  if (S.recovering) return;
+  S.recovering = true;
+  setStatus(t('status.reconnecting'));
+  for (let i = 0; i < 40; i++) {
+    try {
+      const p = await newPeer(hubId());
+      S.peer = p; attachPeer();
+      S.conns.clear();
+      S.roster = S.roster.filter(x => x.role === 'arbitro').map(x => ({ ...x, id: p.id }));
+      S.videoCalls.clear(); S.audioCalls.clear(); S.clipIn.clear();
+      document.querySelectorAll('#live-grid .tile').forEach(n => n.remove());
+      setStatus(t('status.match', { code: S.code }), true);
+      toast(t('t.refBack'));
+      S.recovering = false;
+      return;
+    } catch { await new Promise(r => setTimeout(r, 3000)); }
+  }
+  S.recovering = false;
+}
+function wakeUpConnection() {
+  const p = S.peer; if (!p || !S.role) return;
+  if (p.destroyed) { if (S.isHub) recoverHub(); }
+  else if (p.disconnected) p.reconnect();
+  else if (!S.isHub && !S.hubConn?.open) connectHub();
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wakeUpConnection(); });
+window.addEventListener('online', wakeUpConnection);
+
 function onPeerError(e) {
   console.warn('PeerJS', e.type, e);
   if (e.type === 'peer-unavailable' && !S.isHub && String(e.message || '').includes(hubId())) {
-    if (!S.role) { toast(t('t.noMatch')); setStatus(t('status.off')); show('s-join'); }
-    else { setStatus(t('status.noRef')); setTimeout(connectHub, 4000); }
-  } else if (e.type === 'network' || e.type === 'server-error') {
+    if (!S.role) {
+      // Todavía no entró: seguimos buscando ~30 s por si el árbitro salió un momento de la app.
+      S.findTries = (S.findTries || 0) + 1;
+      if (S.findTries === 1) toast(t('t.searching'), 8000);
+      if (S.findTries <= 8) { setStatus(t('status.searching')); setTimeout(connectHub, 4000); }
+      else { S.findTries = 0; toast(t('t.noMatch'), 9000); setStatus(t('status.off')); show('s-join'); }
+    } else { setStatus(t('status.noRef')); setTimeout(connectHub, 4000); }
+  } else if (e.type === 'network' || e.type === 'server-error' || e.type === 'socket-error') {
     setStatus(t('status.net'));
   }
 }
@@ -184,7 +222,7 @@ function connectHub() {
   if (!S.peer || S.peer.destroyed) return;
   const c = S.peer.connect(hubId(), { metadata: { kind: 'main' }, reliable: true });
   S.hubConn = c;
-  c.on('open', () => { setStatus(t('status.match', { code: S.code }), true); if (S.role) sendHello(); });
+  c.on('open', () => { S.findTries = 0; setStatus(t('status.match', { code: S.code }), true); if (S.role) sendHello(); });
   c.on('data', clientHandle);
   c.on('close', () => {
     if (S.hubConn !== c) return;
@@ -876,7 +914,12 @@ $('#f-create').addEventListener('submit', e => {
   const btn = e.submitter; if (btn) btn.disabled = true;
   createMatch(new FormData(e.target)).finally(() => { if (btn) btn.disabled = false; });
 });
-$('#f-join').addEventListener('submit', e => { e.preventDefault(); const f = new FormData(e.target); joinMatch(f.get('code'), f.get('name')); });
+$('#f-join').addEventListener('submit', e => {
+  e.preventDefault(); const f = new FormData(e.target);
+  if (S.peer && !S.peer.destroyed && S.code === String(f.get('code')).toUpperCase().trim()) { S.findTries = 0; connectHub(); return; }
+  S.peer?.destroy(); S.peer = null; S.findTries = 0;
+  joinMatch(f.get('code'), f.get('name'));
+});
 $('#btn-side-0').onclick = () => becomeCamera(0);
 $('#btn-side-1').onclick = () => becomeCamera(1);
 $('#btn-challenge').onclick = () => {
