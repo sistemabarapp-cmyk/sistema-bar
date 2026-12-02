@@ -196,7 +196,7 @@ window.I18N = {
   "sys.created": "Partido creado. Código {code}. ¡Que ruede la pelota (y los reclamos)!",
   "sys.joined": "{who} se sumó.",
   "sys.left": "{who} se desconectó.",
-  "sys.stopped": "La cámara de {team} dejó de grabar.",
+  "sys.stopped": "La cámara de {team} dejó de grabar ({why}).",
   "sys.suggest": "{name} avisa que hay una duda",
   "sys.refReview": "El árbitro revisa de oficio",
   "sys.challenge": "¡{team} pide BAR!",
@@ -213,7 +213,7 @@ window.I18N = {
   "reason.manual": "su encargado no grabó la jugada",
   "note.banned": "{team} está sancionado.",
   "note.right": "{team} tenía razón y conserva su reclamo",
-  "note.wrong": "{team} pierde un reclamo (le quedan {n}). Invita la próxima ronda",
+  "note.wrong": "{team} pierde un reclamo (reclamos restantes: {n}). Invita la próxima ronda",
   "t.busy": "Ya hay una revisión en curso",
   "t.bannedNo": "Están sancionados: no pueden pedir más BAR en este partido.",
   "t.noClaims": "No les quedan reclamos. A llorar a otra parte.",
@@ -281,7 +281,13 @@ window.I18N = {
   "lang.en": "English",
   "t.searching": "Buscando el partido… Pedile al árbitro que tenga SISTEMA BAR abierto en pantalla.",
   "status.searching": "Buscando partido…",
-  "t.refBack": "Partido recuperado. Las cámaras se vuelven a conectar solas."
+  "t.refBack": "Partido recuperado. Las cámaras se vuelven a conectar solas.",
+  "sys.resumed": "La cámara de {team} volvió a grabar.",
+  "why.camOff": "se apagó la cámara o salió de la app",
+  "why.camPaused": "la cámara está en pausa: pantalla bloqueada, otra app o llamada",
+  "why.recorder": "este celu no pudo grabar",
+  "why.noSignal": "sin señal hace 15 segundos: se cortó internet o se bloqueó el celu",
+  "t.youStopped": "Tu cámara dejó de grabar ({why}). Volvé a la app y dejá la pantalla prendida."
  },
  "en": {
   "meta.title": "BAR System · Free VAR system for friendly football matches | Video review on your phone",
@@ -479,7 +485,7 @@ window.I18N = {
   "sys.created": "Match started. Code {code}. Let's play!",
   "sys.joined": "{who} joined.",
   "sys.left": "{who} disconnected.",
-  "sys.stopped": "{team}'s camera stopped recording.",
+  "sys.stopped": "{team}'s camera stopped recording ({why}).",
   "sys.suggest": "{name} says there's a doubt",
   "sys.refReview": "The referee is reviewing",
   "sys.challenge": "{team} want the BAR!",
@@ -564,7 +570,13 @@ window.I18N = {
   "lang.en": "English",
   "t.searching": "Looking for the match… Ask the referee to keep the BAR System open on screen.",
   "status.searching": "Looking for match…",
-  "t.refBack": "Match recovered. Cameras will reconnect automatically."
+  "t.refBack": "Match recovered. Cameras will reconnect automatically.",
+  "sys.resumed": "{team}'s camera is recording again.",
+  "why.camOff": "camera turned off or the app was closed",
+  "why.camPaused": "camera paused: screen locked, another app or a call",
+  "why.recorder": "this phone couldn't record",
+  "why.noSignal": "no signal for 15 seconds: internet dropped or phone locked",
+  "t.youStopped": "Your camera stopped recording ({why}). Go back to the app and keep the screen on."
  },
  "uk": {
   "meta.title": "BAR System · Free VAR for five-a-side & Sunday league | Review the play on your phone",
@@ -762,7 +774,7 @@ window.I18N = {
   "sys.created": "Match started. Code {code}. Let the ball (and the moaning) roll!",
   "sys.joined": "{who} joined.",
   "sys.left": "{who} disconnected.",
-  "sys.stopped": "{team}'s camera stopped recording.",
+  "sys.stopped": "{team}'s camera stopped recording ({why}).",
   "sys.suggest": "{name} says there's a doubt",
   "sys.refReview": "The ref is reviewing",
   "sys.challenge": "{team} want the BAR!",
@@ -847,7 +859,13 @@ window.I18N = {
   "lang.en": "English",
   "t.searching": "Looking for the match… Ask the ref to keep the BAR System open on screen.",
   "status.searching": "Looking for match…",
-  "t.refBack": "Match recovered. Cameras will reconnect automatically."
+  "t.refBack": "Match recovered. Cameras will reconnect automatically.",
+  "sys.resumed": "{team}'s camera is recording again.",
+  "why.camOff": "camera turned off or the app was closed",
+  "why.camPaused": "camera paused: screen locked, another app or a call",
+  "why.recorder": "this phone couldn't record",
+  "why.noSignal": "no signal for 15 seconds: internet dropped or phone locked",
+  "t.youStopped": "Your camera stopped recording ({why}). Go back to the app and keep the screen on."
  },
  "us": {
   "meta.title": "BAR System · Free VAR for pickup soccer & rec leagues | Review the play on your phone",
@@ -1045,7 +1063,7 @@ window.I18N = {
   "sys.created": "Game started. Code {code}. Let the ball (and the moaning) roll!",
   "sys.joined": "{who} joined.",
   "sys.left": "{who} disconnected.",
-  "sys.stopped": "{team}'s camera stopped recording.",
+  "sys.stopped": "{team}'s camera stopped recording ({why}).",
   "sys.suggest": "{name} says there's a doubt",
   "sys.refReview": "The ref is reviewing",
   "sys.challenge": "{team} want the BAR!",
@@ -1130,6 +1148,12 @@ window.I18N = {
   "lang.en": "English",
   "t.searching": "Looking for the game… Ask the referee to keep the BAR System open on screen.",
   "status.searching": "Looking for game…",
-  "t.refBack": "Game recovered. Cameras will reconnect automatically."
+  "t.refBack": "Game recovered. Cameras will reconnect automatically.",
+  "sys.resumed": "{team}'s camera is recording again.",
+  "why.camOff": "camera turned off or the app was closed",
+  "why.camPaused": "camera paused: screen locked, another app or a call",
+  "why.recorder": "this phone couldn't record",
+  "why.noSignal": "no signal for 15 seconds: internet dropped or phone locked",
+  "t.youStopped": "Your camera stopped recording ({why}). Go back to the app and keep the screen on."
  }
 };

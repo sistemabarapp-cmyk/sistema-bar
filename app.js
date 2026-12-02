@@ -273,7 +273,11 @@ function hubHandle(from, msg) {
     }
     case 'camStatus':
       if (!me || me.role !== 'camara') return;
-      if (me.rec !== !!msg.rec) { me.rec = !!msg.rec; if (!me.rec) sysChat('sys.stopped', { team: me.team }); }
+      if (me.rec !== !!msg.rec) {
+        me.rec = !!msg.rec;
+        if (!me.rec) { sysChat('sys.stopped', { team: me.team, why: 'why.' + (msg.why || 'camOff') }); me.warned = true; }
+        else if (me.warned) { sysChat('sys.resumed', { team: me.team }); me.warned = false; }
+      } else if (me.rec && me.warned) { sysChat('sys.resumed', { team: me.team }); me.warned = false; }
       me.seen = Date.now(); me.buf = msg.buf || 0;
       renderPeople();
       break;
@@ -368,6 +372,7 @@ function resolveParams(p) {
   if (typeof o.team === 'number') o.team = teamName(o.team);
   if (typeof o.reason === 'string' && o.reason.startsWith('reason.')) o.reason = t(o.reason);
   if (typeof o.res === 'string' && o.res.startsWith('verdict.')) o.res = t(o.res);
+  if (typeof o.why === 'string' && o.why.startsWith('why.')) o.why = t(o.why);
   if ('note' in o) o.note = noteText(o.note);
   if (o.cam != null) o.who = '📹 ' + t('role.labelCam', { name: o.cam, team: o.team });
   return o;
@@ -432,7 +437,10 @@ async function becomeCamera(team) {
   $('#cam-buffer').textContent = fmt(S.game.bufferSec);
   S.ring = new Ring(S.camStream, S.game.bufferSec);
   S.ring.start();
-  S.camStream.getVideoTracks()[0]?.addEventListener('ended', () => { sendCamStatus(); toast(t('t.camOff'), 8000); });
+  const vt = S.camStream.getVideoTracks()[0];
+  vt?.addEventListener('ended', () => { sendCamStatus(); toast(t('t.camOff'), 8000); });
+  vt?.addEventListener('mute', sendCamStatus);
+  vt?.addEventListener('unmute', sendCamStatus);
   sendHello();
   show('s-camera');
   renderGame();
@@ -444,15 +452,22 @@ function stopCamera() {
   S.ring?.stop(); S.ring = null;
   S.camStream?.getTracks().forEach(x => x.stop()); S.camStream = null;
 }
-function camIsRecording() {
+function camState() {
   const tr = S.camStream?.getVideoTracks()[0];
-  return !!(S.ring?.on && tr && tr.readyState === 'live' && !tr.muted && document.visibilityState === 'visible');
+  if (!S.ring?.on) return { rec: false, why: 'recorder' };
+  if (!tr || tr.readyState !== 'live') return { rec: false, why: 'camOff' };
+  if (tr.muted) return { rec: false, why: 'camPaused' };
+  return { rec: true, why: null };
 }
+const camIsRecording = () => camState().rec;
 function sendCamStatus() {
-  if (S.role !== 'camara' || !S.hubConn?.open) return;
-  S.hubConn.send({ type: 'camStatus', rec: camIsRecording(), buf: S.ring ? S.ring.bufferedSec() : 0 });
+  if (S.role !== 'camara') return;
+  const st = camState();
+  if (S.lastRec === true && !st.rec) toast(t('t.youStopped', { why: t('why.' + st.why) }), 8000);
+  S.lastRec = st.rec;
+  if (!S.hubConn?.open) return;
+  S.hubConn.send({ type: 'camStatus', rec: st.rec, why: st.why, buf: S.ring ? S.ring.bufferedSec() : 0 });
 }
-
 function joinLink() { return `${location.origin}${location.pathname}?m=${S.code}`; }
 function enterPanel() {
   show('s-panel');
@@ -476,7 +491,13 @@ function startTimers() {
   S.timers.forEach(clearInterval);
   S.timers = [setInterval(onRoster, 5000)];
   if (S.role === 'camara') S.timers.push(setInterval(sendCamStatus, 4000));
-  if (S.isHub) S.timers.push(setInterval(renderPeople, 5000));
+  if (S.isHub) S.timers.push(setInterval(() => {
+    for (const p of S.roster) {
+      if (p.role !== 'camara' || p.warned) continue;
+      if (p.rec && Date.now() - (p.seen || 0) > STALE_MS) { p.warned = true; sysChat('sys.stopped', { team: p.team, why: 'why.noSignal' }); }
+    }
+    renderPeople();
+  }, 5000));
 }
 
 /* ---------------------------- Micrófono / PTT -------------------------- */
