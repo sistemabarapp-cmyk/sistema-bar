@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SISTEMA BAR · El VAR gratis para fútbol entre amigos | Revisá jugadas con tu celular</title>
+<meta name="description" content="SISTEMA BAR es el VAR casero y gratis para fútbol 5, 7 y 11. Filmá con el celular, el árbitro revisa la jugada en cámara lenta desde su tablet, con chat y audio en vivo. Sin instalar nada raro, sin pagar.">
+<meta name="keywords" content="VAR casero, VAR gratis, VAR para fútbol 5, app VAR celular, revisar jugadas fútbol, árbitro fútbol amateur, torneo de fútbol amigos, repetición instantánea fútbol, VAR amateur, sistema BAR">
+<meta name="author" content="SISTEMA BAR">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sistemabar.com.ar/">
+<meta name="theme-color" content="#0b3d1f">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="SISTEMA BAR">
+<meta property="og:title" content="SISTEMA BAR · El VAR gratis para el fútbol de los amigos">
+<meta property="og:description" content="¿Te desafiaron a un partido de fútbol? Hacela completa y poné de manera gratuita el SISTEMA BAR: filmá con el celu y que hable la repetición.">
+<meta property="og:url" content="https://sistemabar.com.ar/">
+<meta property="og:image" content="https://sistemabar.com.ar/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SISTEMA BAR · El VAR gratis para el fútbol de los amigos">
+<meta name="twitter:description" content="¿Te desafiaron a un partido de fútbol? Hacela completa y poné gratis el SISTEMA BAR.">
+<meta name="twitter:image" content="https://sistemabar.com.ar/og.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SISTEMA BAR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SISTEMA BAR",
+  "alternateName": "BAR · Básicamente Amigos Reclamando",
+  "applicationCategory": "SportsApplication",
+  "operatingSystem": "Android, iOS, Windows, macOS (navegador)",
+  "inLanguage": "es",
+  "url": "https://sistemabar.com.ar/",
+  "description": "VAR casero y gratuito para partidos de fútbol entre amigos y torneos internos. Filmá con el celular y revisá jugadas en cámara lenta con chat y audio en vivo.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "ARS" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "¿SISTEMA BAR es gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Es 100% gratis y sin suscripciones: se mantiene con publicidad. Solo necesitás celulares con internet."}},
+    {"@type": "Question", "name": "¿Qué necesito para usar el VAR casero?", "acceptedAnswer": {"@type": "Answer", "text": "Un celular para el árbitro (o una tablet) y un celular por equipo para filmar desde afuera de la cancha. Ideal con trípode y power bank."}},
+    {"@type": "Question", "name": "¿Cuántas veces se puede pedir el BAR?", "acceptedAnswer": {"@type": "Answer", "text": "Como en el tenis: cada equipo tiene 3 reclamos por partido. Si reclamás y no tenías razón, perdés uno. Si acertás, lo conservás. El árbitro además puede revisar de oficio."}},
+    {"@type": "Question", "name": "¿Hay que instalar una app?", "acceptedAnswer": {"@type": "Answer", "text": "No es obligatorio: funciona desde el navegador. Si querés, la instalás en la pantalla de inicio con un toque, como cualquier app."}}
+  ]
+}
+</script>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo">SISTEMA BAR<span>🍺</span></div>
+    <div class="tag">Básicamente Amigos Reclamando</div>
+  </div>
+  <div id="status" class="status">Sin conectar</div>
+</header>
+
+<main>
+  <!-- INICIO / LANDING -->
+  <section id="s-home" class="screen">
+    <div class="hero">
+      <div class="kicker">El VAR gratis para el fútbol de los amigos</div>
+      <h1>¿Te desafiaron a un partido de fútbol? <span class="hl">Hacela completa</span> y poné gratis el SISTEMA BAR.</h1>
+      <p>Se terminaron las discusiones de 20 minutos, los “estaba adentro” y los que se van ofendidos. Con <b>SISTEMA BAR</b> filmás con el celular, el árbitro revisa la jugada en cámara lenta y desde los dos lados, y la verdad sale a la cancha. Gratis, en 1 minuto y sin cables.</p>
+    </div>
+    <div class="big-buttons">
+      <button class="btn primary xl" data-go="s-create">🧑‍⚖️ Crear partido<small>Soy el árbitro</small></button>
+      <button class="btn xl" data-go="s-join">📲 Unirme a un partido<small>Soy el encargado de cámara de mi equipo</small></button>
+    </div>
+    <button class="btn ghost install" id="btn-install" hidden>⬇️ Instalar SISTEMA BAR en este celu</button>
+
+    <div class="features">
+      <div class="feat"><div class="fi">📹</div><h3>Una cámara por lado</h3><p>Cada equipo pone un encargado que filma desde su lado. Dos ángulos, cero excusas.</p></div>
+      <div class="feat"><div class="fi">🍺</div><h3>3 reclamos, como en el tenis</h3><p>El DT pide BAR. Si tenía razón, conserva la pinta. Si no, la pierde… y paga la ronda.</p></div>
+      <div class="feat"><div class="fi">🐢</div><h3>Cámara lenta y cuadro por cuadro</h3><p>Cada celu guarda los últimos 2 minutos. El árbitro los ve sincronizados desde los dos ángulos.</p></div>
+      <div class="feat"><div class="fi">🎙️</div><h3>Chat y audio en vivo</h3><p>El árbitro habla con los encargados al instante: “¿grabaste la mano?”. Mantené y hablá.</p></div>
+      <div class="feat"><div class="fi">🚫</div><h3>Sin trampa</h3><p>Si tu encargado no grabó la jugada, tu equipo queda sancionado y no puede pedir más BAR. Y las jugadas revisadas no se pueden borrar.</p></div>
+      <div class="feat"><div class="fi">💸</div><h3>100% gratis</h3><p>Sin suscripción y sin registrarte. Lo bancan unos pocos anuncios. Funciona en Android, iPhone, tablet o compu.</p></div>
+    </div>
+
+    <div class="ad-slot" data-slot="landing1"></div>
+
+    <h2 class="center">Cómo se juega con el BAR</h2>
+    <ol class="how">
+      <li><b>El árbitro</b> crea el partido y comparte el código o el QR.</li>
+      <li><b>Cada equipo</b> designa a 1 encargado que filma desde afuera de la cancha, de su lado.</li>
+      <li><b>El DT</b> pide BAR desde el celu del encargado, o el árbitro revisa de oficio ante la duda.</li>
+      <li><b>El árbitro</b> mira las dos cámaras, en cámara lenta, y decide: se mantiene o se cambia.</li>
+    </ol>
+
+    <h2 class="center">Preguntas frecuentes</h2>
+    <details class="faq"><summary>¿Es gratis de verdad?</summary><p>Sí. No cobramos nada y no te pedimos registrarte. Se mantiene con algunos anuncios. Solo usás los datos o el WiFi de tus celulares.</p></details>
+    <details class="faq"><summary>¿Qué necesito?</summary><p>El celu del árbitro (o una tablet) y un celu por equipo para filmar. Recomendado: trípode o algo para apoyarlo, y un power bank.</p></details>
+    <details class="faq"><summary>¿Se puede usar en un torneo?</summary><p>Ideal para torneos internos, ligas de amigos, empresas, colegios y desafíos. No es un sistema oficial de ninguna federación.</p></details>
+    <details class="faq"><summary>¿Y si el encargado no filmó?</summary><p>El equipo queda sancionado: pierde todos sus reclamos por el resto del partido. Así nadie “se olvida” de grabar justo esa jugada.</p></details>
+    <div class="ad-slot" data-slot="landing2"></div>
+    <p class="center muted small">SISTEMA BAR · Hecho para el fútbol de los jueves, los viernes y cuando se arme. · <a href="privacidad.html">Privacidad</a></p>
+  </section>
+
+  <!-- CREAR -->
+  <section id="s-create" class="screen" hidden>
+    <h2>Nuevo partido</h2>
+    <form id="f-create" class="card form">
+      <label>Tu nombre (árbitro)<input name="name" required maxlength="24" placeholder="El Colorado"></label>
+      <div class="row2">
+        <label>Equipo A<input name="a" required maxlength="20" value="Los Pibes"></label>
+        <label>Equipo B<input name="b" required maxlength="20" value="Los Veteranos"></label>
+      </div>
+      <div class="row2">
+        <label>Reclamos por equipo<input name="max" type="number" min="1" max="10" value="3"></label>
+        <label>Memoria de cada cámara
+          <select name="buffer">
+            <option value="60">1 minuto</option>
+            <option value="120" selected>2 minutos</option>
+            <option value="180">3 minutos</option>
+          </select>
+        </label>
+      </div>
+      <button class="btn primary" type="submit">Crear partido ⚽</button>
+      <button class="btn ghost" type="button" data-go="s-home">Volver</button>
+    </form>
+    <div class="ad-slot" data-slot="forms"></div>
+  </section>
+
+  <!-- UNIRSE -->
+  <section id="s-join" class="screen" hidden>
+    <h2>Unirme</h2>
+    <form id="f-join" class="card form">
+      <label>Código del partido<input name="code" required maxlength="5" autocapitalize="characters" placeholder="ABCDE" class="code-input"></label>
+      <label>Tu nombre<input name="name" required maxlength="24" placeholder="Tito"></label>
+      <button class="btn primary" type="submit">Entrar</button>
+      <button class="btn ghost" type="button" data-go="s-home">Volver</button>
+    </form>
+    <div class="ad-slot" data-slot="forms"></div>
+  </section>
+
+  <!-- ELEGIR LADO -->
+  <section id="s-role" class="screen" hidden>
+    <h2>¿De qué equipo sos el encargado?</h2>
+    <p class="muted">Solo 1 encargado de cámara por lado. Filmás desde afuera de la cancha y desde tu celu el DT pide el BAR.</p>
+    <div class="card form">
+      <label>Cámara del celu
+        <select id="cam-facing">
+          <option value="environment" selected>Trasera (recomendada)</option>
+          <option value="user">Frontal</option>
+        </select>
+      </label>
+      <button class="btn primary xl" id="btn-side-0">📹 Encargado de Equipo A</button>
+      <button class="btn primary xl" id="btn-side-1">📹 Encargado de Equipo B</button>
+    </div>
+  </section>
+
+  <!-- ENCARGADO (CÁMARA) -->
+  <section id="s-camera" class="screen" hidden>
+    <div class="scoreboard" id="cam-score"></div>
+    <div class="cam-wrap">
+      <video id="cam-preview" autoplay muted playsinline></video>
+      <div class="rec"><span class="dot"></span> REC · guardando los últimos <b id="cam-buffer">2:00</b></div>
+      <div class="cam-label" id="cam-label">Cámara</div>
+    </div>
+    <div class="card controls">
+      <label class="inline">Revisar los últimos
+        <select id="cam-sec">
+          <option value="15">15 s</option>
+          <option value="30" selected>30 s</option>
+          <option value="60">60 s</option>
+          <option value="120">2 min</option>
+        </select>
+      </label>
+      <button class="btn primary xl" id="btn-challenge">🍺 ¡PEDIMOS BAR!<small>lo pide el DT · si no tenían razón, pierden un reclamo</small></button>
+      <button class="btn" id="btn-suggest">🤔 Avisarle al árbitro que hay una duda</button>
+      <div id="cam-msg" class="muted">Dejá el celu quieto, apaisado y con la pantalla prendida. Si no grabás la jugada, tu equipo queda sancionado.</div>
+      <div class="muted small">Clips enviados: <b id="cam-sent">0</b></div>
+    </div>
+  </section>
+
+  <!-- ÁRBITRO -->
+  <section id="s-panel" class="screen" hidden>
+    <div class="scoreboard" id="scoreboard"></div>
+
+    <div class="card share" id="share">
+      <div>
+        <div class="muted">Código del partido</div>
+        <div class="code" id="share-code">-----</div>
+        <div class="share-btns">
+          <button class="btn small" id="btn-copy">Copiar link</button>
+          <button class="btn small" id="btn-share">Compartir</button>
+        </div>
+      </div>
+      <img id="share-qr" alt="QR para unirse" width="132" height="132">
+    </div>
+
+    <div class="card controls">
+      <label class="inline">Revisar los últimos
+        <select id="rv-sec">
+          <option value="15">15 s</option>
+          <option value="30" selected>30 s</option>
+          <option value="60">60 s</option>
+          <option value="120">2 min</option>
+        </select>
+      </label>
+      <button class="btn primary" id="btn-ref-review">🎬 Revisar jugada (de oficio)</button>
+      <button class="btn ghost small" id="btn-reset">🔁 Reiniciar reclamos (2º tiempo · las sanciones siguen)</button>
+    </div>
+
+    <!-- REVISIÓN -->
+    <div class="card review" id="review" hidden>
+      <div class="rv-head">
+        <div>
+          <div class="rv-title" id="rv-title">Revisión</div>
+          <div class="rv-phrase" id="rv-phrase"></div>
+        </div>
+        <div class="rv-live" id="rv-badge">EN REVISIÓN</div>
+      </div>
+      <div class="rv-angles" id="rv-angles"></div>
+      <div class="rv-timeline">
+        <input type="range" id="rv-slider" min="0" max="1000" value="0">
+        <div class="rv-time" id="rv-time">esperando video…</div>
+      </div>
+      <div class="rv-ctrls">
+        <button class="btn small" data-step="-1000">−1s</button>
+        <button class="btn small" data-step="-33">◀ cuadro</button>
+        <button class="btn small primary" id="rv-play">▶</button>
+        <button class="btn small" data-step="33">cuadro ▶</button>
+        <button class="btn small" data-step="1000">+1s</button>
+        <select id="rv-rate">
+          <option value="0.1">0.1×</option>
+          <option value="0.25">0.25×</option>
+          <option value="0.5" selected>0.5×</option>
+          <option value="1">1×</option>
+        </select>
+      </div>
+      <div class="rv-verdict" id="verdict-btns">
+        <button class="btn ok" id="btn-keep">✅ Se mantiene lo cobrado</button>
+        <button class="btn warn" id="btn-change">🔄 Se cambia la decisión</button>
+        <button class="btn ghost small" id="btn-sanc-0">🚫 Equipo A no grabó la jugada</button>
+        <button class="btn ghost small" id="btn-sanc-1">🚫 Equipo B no grabó la jugada</button>
+        <button class="btn ghost small wide" id="btn-cancel">✖ Cancelar revisión</button>
+      </div>
+      <div class="rv-verdict" id="replay-btns" hidden>
+        <button class="btn wide" id="btn-close-replay">Cerrar</button>
+      </div>
+      <p class="muted small" id="rv-help">Tocá un ángulo para verlo en grande.</p>
+    </div>
+
+    <h3 class="sec-title">📺 Cámaras en vivo</h3>
+    <div class="live-grid" id="live-grid"><div class="empty">Todavía no hay cámaras. Pasales el código a los encargados.</div></div>
+
+    <h3 class="sec-title">🔒 Jugadas guardadas (no se pueden borrar)</h3>
+    <ul class="history" id="saved"><li class="muted">Todavía no hay jugadas revisadas.</li></ul>
+
+    <h3 class="sec-title">📜 Historial</h3>
+    <ul class="history" id="history"><li class="muted">Sin revisiones todavía.</li></ul>
+
+    <h3 class="sec-title">👥 Conectados</h3>
+    <ul class="people" id="people"></ul>
+    <div class="ad-slot" data-slot="panel"></div>
+  </section>
+
+  <!-- CHAT + AUDIO -->
+  <section id="chat" class="card chat" hidden>
+    <div class="chat-log" id="chat-log"></div>
+    <form id="f-chat" class="chat-form">
+      <input id="chat-input" maxlength="300" placeholder="Escribí algo… (con respeto 😇)" autocomplete="off">
+      <button class="btn small primary">Enviar</button>
+    </form>
+    <div class="ptt-row">
+      <button class="btn ptt" id="btn-ptt">🎙️ Mantené para hablar</button>
+      <label class="inline"><input type="checkbox" id="mic-open"> Micrófono abierto</label>
+    </div>
+  </section>
+</main>
+
+<div id="audio-sink" hidden></div>
+<div id="toasts" class="toasts"></div>
+<div id="verdict" class="verdict-overlay" hidden></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

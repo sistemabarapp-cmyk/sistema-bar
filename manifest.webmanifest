@@ -1,0 +1,17 @@
+{
+  "name": "SISTEMA BAR · VAR gratis para fútbol entre amigos",
+  "short_name": "SISTEMA BAR",
+  "description": "Filmá con el celu y revisá jugadas en cámara lenta. El VAR gratis para el fútbol de los amigos.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07210f",
+  "theme_color": "#0b3d1f",
+  "categories": ["sports"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
